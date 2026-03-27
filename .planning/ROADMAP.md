@@ -92,3 +92,14 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 2. Feasibility and Grounding | 0/3 | Not started | - |
 | 3. Cost and Transparency Layer | 0/2 | Not started | - |
 | 4. Plan Consumption Experience | 0/2 | Not started | - |
+
+## Backlog
+
+### Phase 999.1: can the tech stacking using python if that is the best choice ? (BACKLOG)
+
+**Goal:** Captured for future planning
+**Requirements:** TBD
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (promote with -review-backlog when ready)

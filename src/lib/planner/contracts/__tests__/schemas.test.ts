@@ -189,6 +189,42 @@ describe("planner schemas", () => {
     expect(result.success).toBe(true);
   });
 
+  it("rejects response payload with multi-option bundles", () => {
+    const result = planResponseSchema.safeParse({
+      schema_version: PLANNER_SCHEMA_VERSION,
+      plans: [
+        {
+          plan_id: "plan_001",
+          destination_id: "hanoi-ha-noi",
+          start_date: "2026-04-10",
+          end_date: "2026-04-12",
+          trip_style: "weekend_getaway",
+          why_best: [
+            { vi: "Phu hop lich nghi", en: "Fits the date window" },
+            { vi: "Di chuyen tien", en: "Convenient movement" },
+            { vi: "Nhe nha", en: "Balanced pacing" },
+          ],
+          assumptions: [],
+          days: [
+            {
+              day_number: 1,
+              title: { vi: "Ngay 1", en: "Day 1" },
+              blocks: { morning: [], afternoon: [], evening: [] },
+            },
+          ],
+          estimate_notice: {
+            vi: "Chi phi chi mang tinh dinh huong",
+            en: "Cost is directional only",
+            v2_market_accuracy_note:
+              "Market-accurate pricing is planned for v2 with data integrations.",
+          },
+        },
+      ],
+    });
+
+    expect(result.success).toBe(false);
+  });
+
   it("rejects response payload that removes required single-plan sections", () => {
     const result = planResponseSchema.safeParse({
       schema_version: PLANNER_SCHEMA_VERSION,

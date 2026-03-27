@@ -11,7 +11,7 @@ progress:
   completed_phases: 0
   total_plans: 3
   completed_plans: 1
-  percent: 0
+  percent: 33
 ---
 
 # Project State
@@ -30,21 +30,21 @@ Plan: 2 of 3
 Status: Ready to execute
 Last activity: 2026-03-27
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 33%
 
 ## Performance Metrics
 
 **Velocity:**
 
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0.0 hours
+- Total plans completed: 1
+- Average duration: 8 min
+- Total execution time: 0.1 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1 | 0 | - | - |
+| 1 | 1 | 8 min | 8 min |
 | 2 | 0 | - | - |
 | 3 | 0 | - | - |
 | 4 | 0 | - | - |

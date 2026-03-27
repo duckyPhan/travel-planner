@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Input & Preferences
 
-- [ ] **INPUT-01**: User can provide destination in Vietnam and date window to start planning
-- [ ] **INPUT-02**: User can optionally provide budget and receive plan tailored to that budget constraint
-- [ ] **INPUT-03**: User can optionally provide starting city to improve transport relevance
-- [ ] **INPUT-04**: User can select trip style (weekend getaway, 3-5 day vacation, couple, solo, holiday)
+- [x] **INPUT-01**: User can provide destination in Vietnam and date window to start planning
+- [x] **INPUT-02**: User can optionally provide budget and receive plan tailored to that budget constraint
+- [x] **INPUT-03**: User can optionally provide starting city to improve transport relevance
+- [x] **INPUT-04**: User can select trip style (weekend getaway, 3-5 day vacation, couple, solo, holiday)
 
 ### Itinerary Generation
 
@@ -66,10 +66,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| INPUT-01 | Phase 1 | Pending |
-| INPUT-02 | Phase 1 | Pending |
-| INPUT-03 | Phase 1 | Pending |
-| INPUT-04 | Phase 1 | Pending |
+| INPUT-01 | Phase 1 | Complete |
+| INPUT-02 | Phase 1 | Complete |
+| INPUT-03 | Phase 1 | Complete |
+| INPUT-04 | Phase 1 | Complete |
 | PLAN-01 | Phase 1 | Pending |
 | PLAN-02 | Phase 1 | Pending |
 | PLAN-03 | Phase 2 | Pending |

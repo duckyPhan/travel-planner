@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-03-27T08:49:04.056Z"
-last_activity: 2026-03-27
+stopped_at: Completed 01-02-PLAN.md
+last_updated: "2026-03-28T02:38:37.271Z"
+last_activity: 2026-03-28
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
+  completed_plans: 2
   percent: 33
 ---
 
@@ -28,7 +28,7 @@ See: .planning/PROJECT.md (updated 2026-03-27)
 Phase: 01 (planner-foundation) — EXECUTING
 Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-03-27
+Last activity: 2026-03-28
 
 Progress: [███░░░░░░░] 33%
 
@@ -56,6 +56,7 @@ Progress: [███░░░░░░░] 33%
 
 *Updated after each plan completion*
 | Phase 01 P01 | 8 min | 3 tasks | 7 files |
+| Phase 01 P02 | 5 | 3 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -69,6 +70,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Used strict Zod object schemas for stable API/UI contracts in phase 1.
 - [Phase 01]: Defaulted schema_version to PLANNER_SCHEMA_VERSION for forward-compatible contract evolution.
 - [Phase 01]: Applied catalog-based Vietnam-only destination validation with a reusable v1 rejection message.
+- [Phase 01]: Plan 01-02: Used deterministic weighted scoring (constraint 100, convenience 10, budget 1)
+- [Phase 01]: Plan 01-02: Guest-friendly planner endpoints without authentication (D-14)
 
 ### Pending Todos
 
@@ -80,6 +83,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-27T08:48:31.289Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-03-28T02:38:37.268Z
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None

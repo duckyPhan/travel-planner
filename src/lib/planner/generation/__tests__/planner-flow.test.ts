@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   NON_VIETNAM_DESTINATION_MESSAGE,
 } from "../../contracts/destinations";
-import { RegenerateMode } from "../../contracts/enums";
+import { BudgetTier, RegenerateMode, TripStyle } from "../../contracts/enums";
 import {
+  PLANNER_SCHEMA_VERSION,
   planRequestSchema,
   planResponseSchema,
   regenerateRequestSchema,
@@ -45,10 +46,11 @@ describe("one-best scoring", () => {
 describe("plan draft generator", () => {
   it("returns one plan with inferred assumptions for missing optional fields", () => {
     const result = buildPlanDraft({
+      schema_version: PLANNER_SCHEMA_VERSION,
       destination_id: "hanoi-ha-noi",
       start_date: "2026-04-10",
       end_date: "2026-04-12",
-      trip_style: "weekend_getaway",
+      trip_style: TripStyle.WeekendGetaway,
     });
 
     const parsed = planResponseSchema.safeParse(result);
@@ -71,11 +73,12 @@ describe("plan draft generator", () => {
 
   it("generates 3-5 why_best bullets based on score dimensions", () => {
     const result = buildPlanDraft({
+      schema_version: PLANNER_SCHEMA_VERSION,
       destination_id: "da-nang-da-nang",
       start_date: "2026-05-03",
       end_date: "2026-05-06",
-      trip_style: "vacation_3_5_day",
-      budget_tier: "standard",
+      trip_style: TripStyle.Vacation3To5Day,
+      budget_tier: BudgetTier.Standard,
       start_city: "Ho Chi Minh City",
     });
 
@@ -93,11 +96,12 @@ describe("plan draft generator", () => {
 
   it("returns bilingual medium-detail day blocks with morning/afternoon/evening", () => {
     const result = buildPlanDraft({
+      schema_version: PLANNER_SCHEMA_VERSION,
       destination_id: "khanh-hoa-nha-trang",
       start_date: "2026-06-01",
       end_date: "2026-06-03",
-      trip_style: "couple",
-      budget_tier: "comfort",
+      trip_style: TripStyle.Couple,
+      budget_tier: BudgetTier.Comfort,
     });
 
     const firstDay = result.plan.days[0];
@@ -122,11 +126,12 @@ describe("plan draft generator", () => {
 
 describe("regenerate pipeline", () => {
   const basePlan = buildPlanDraft({
-    destination_id: "hanoi-ha-noi",
+      schema_version: PLANNER_SCHEMA_VERSION,
+      destination_id: "hanoi-ha-noi",
     start_date: "2026-07-01",
     end_date: "2026-07-03",
-    trip_style: "holiday",
-    budget_tier: "standard",
+    trip_style: TripStyle.Holiday,
+    budget_tier: BudgetTier.Standard,
     start_city: "Ho Chi Minh City",
   }).plan;
 
@@ -172,7 +177,7 @@ describe("planner API routes", () => {
       destination_id: "da-nang-da-nang",
       start_date: "2026-08-10",
       end_date: "2026-08-12",
-      trip_style: "weekend_getaway",
+      trip_style: TripStyle.WeekendGetaway,
     };
 
     const response = await planRoutePOST(
@@ -201,7 +206,7 @@ describe("planner API routes", () => {
           destination_id: "paris-france",
           start_date: "2026-08-10",
           end_date: "2026-08-12",
-          trip_style: "weekend_getaway",
+          trip_style: TripStyle.WeekendGetaway,
         }),
       }),
     );
@@ -227,8 +232,8 @@ describe("planner API routes", () => {
           destination_id: "khanh-hoa-nha-trang",
           start_date: "2026-09-01",
           end_date: "2026-09-03",
-          trip_style: "couple",
-          budget_tier: "standard",
+          trip_style: TripStyle.Couple,
+          budget_tier: BudgetTier.Standard,
           start_city: "Da Nang",
         }),
       }),
@@ -293,7 +298,7 @@ describe("planner API routes", () => {
           destination_id: "hanoi-ha-noi",
           start_date: "2026-11-01",
           end_date: "2026-11-03",
-          trip_style: "holiday",
+          trip_style: TripStyle.Holiday,
         }),
       }),
     );
@@ -323,7 +328,7 @@ describe("contract guards", () => {
         destination_id: "ha-giang-ha-giang",
         start_date: "2026-12-01",
         end_date: "2026-12-03",
-        trip_style: "holiday",
+        trip_style: TripStyle.Holiday,
       }).success,
     ).toBe(true);
 

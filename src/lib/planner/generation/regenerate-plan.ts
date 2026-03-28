@@ -1,4 +1,4 @@
-import { BudgetTier, RegenerateMode } from "../contracts/enums";
+import { BudgetTier, RegenerateMode, TripStyle } from "../contracts/enums";
 import {
   PLANNER_SCHEMA_VERSION,
   type PlanRequest,
@@ -117,7 +117,9 @@ function applyRegenerateMode(baseRequest: PlanRequest, mode: RegenerateMode): Pl
 
   if (mode === RegenerateMode.FullRegenerate) {
     const changedStyle =
-      baseRequest.trip_style === "holiday" ? "vacation_3_5_day" : "holiday";
+      baseRequest.trip_style === TripStyle.Holiday
+        ? TripStyle.Vacation3To5Day
+        : TripStyle.Holiday;
 
     return {
       ...baseRequest,

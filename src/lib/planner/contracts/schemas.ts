@@ -106,3 +106,10 @@ export type PlanRequest = z.infer<typeof planRequestSchema>;
 export type PlanResponse = z.infer<typeof planResponseSchema>;
 export type RegenerateRequest = z.infer<typeof regenerateRequestSchema>;
 export type RegenerateResponse = z.infer<typeof regenerateResponseSchema>;
+
+// Re-export nested types for UI components
+export type BilingualText = z.infer<typeof bilingualTextSchema>;
+export type ItineraryItem = z.infer<typeof itineraryItemSchema>;
+export type DayBlock = z.infer<typeof dayBlockSchema>;
+export type PlanDay = z.infer<typeof planDaySchema>;
+export type EstimateNotice = z.infer<typeof estimateNoticeSchema>;

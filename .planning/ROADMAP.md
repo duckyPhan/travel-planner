@@ -12,7 +12,7 @@ This roadmap builds a planning-first AI web app for local Vietnam travelers in c
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Planner Foundation** - Build input flow and one-best itinerary generation contracts
+- [x] **Phase 1: Planner Foundation** - Build input flow and one-best itinerary generation contracts (completed 2026-04-01)
 - [ ] **Phase 2: Feasibility and Grounding** - Add retrieval/tool grounding and feasibility validation for practical plans
 - [ ] **Phase 3: Cost and Transparency Layer** - Deliver directional cost estimation with explicit assumptions and confidence labels
 - [ ] **Phase 4: Plan Consumption Experience** - Improve itinerary readability, map context, and plan sharing ergonomics
@@ -33,7 +33,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 - [x] 01-01: Define trip input and itinerary schemas with validation
 - [x] 01-02: Implement planner API and baseline one-best generation flow
-- [ ] 01-03: Build initial itinerary rendering UI for day-by-day output
+- [x] 01-03: Build initial itinerary rendering UI for day-by-day output
 
 ### Phase 2: Feasibility and Grounding
 **Goal**: Plans are practically executable using grounded local context and validation checks
@@ -88,7 +88,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Planner Foundation | 2/3 | In Progress|  |
+| 1. Planner Foundation | 3/3 | Complete   | 2026-04-01 |
 | 2. Feasibility and Grounding | 0/3 | Not started | - |
 | 3. Cost and Transparency Layer | 0/2 | Not started | - |
 | 4. Plan Consumption Experience | 0/2 | Not started | - |
@@ -99,7 +99,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 **Goal:** Captured for future planning
 **Requirements:** TBD
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] TBD (promote with -review-backlog when ready)

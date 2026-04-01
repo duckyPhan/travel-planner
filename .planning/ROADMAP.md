@@ -48,7 +48,7 @@ Plans:
 
 Plans:
 - [ ] 02-01: Implement retrieval layer and local travel context integration
-- [ ] 02-02: Integrate tool/MCP gateway for transport-stay-activity enrichment
+- [x] 02-02: Integrate tool/MCP gateway for transport-stay-activity enrichment
 - [ ] 02-03: Add itinerary feasibility validator and correction pipeline
 
 ### Phase 3: Cost and Transparency Layer
@@ -89,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Planner Foundation | 3/3 | Complete   | 2026-04-01 |
-| 2. Feasibility and Grounding | 0/3 | Not started | - |
+| 2. Feasibility and Grounding | 1/3 | In Progress|  |
 | 3. Cost and Transparency Layer | 0/2 | Not started | - |
 | 4. Plan Consumption Experience | 0/2 | Not started | - |
 
@@ -99,7 +99,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 **Goal:** Captured for future planning
 **Requirements:** TBD
-**Plans:** 3/3 plans complete
+**Plans:** 1/3 plans executed
 
 Plans:
 - [ ] TBD (promote with -review-backlog when ready)

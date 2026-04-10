@@ -13,7 +13,7 @@ This roadmap builds a planning-first AI web app for local Vietnam travelers in c
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Planner Foundation** - Build input flow and one-best itinerary generation contracts (completed 2026-04-01)
-- [ ] **Phase 2: Feasibility and Grounding** - Add retrieval/tool grounding and feasibility validation for practical plans
+- [x] **Phase 2: Feasibility and Grounding** - Add retrieval/tool grounding and feasibility validation for practical plans (completed 2026-04-10)
 - [ ] **Phase 3: Cost and Transparency Layer** - Deliver directional cost estimation with explicit assumptions and confidence labels
 - [ ] **Phase 4: Plan Consumption Experience** - Improve itinerary readability, map context, and plan sharing ergonomics
 
@@ -47,7 +47,7 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: Implement retrieval layer and local travel context integration
+- [x] 02-01: Implement retrieval layer and local travel context integration
 - [x] 02-02: Integrate tool/MCP gateway for transport-stay-activity enrichment
 - [x] 02-03: Add itinerary feasibility validator and correction pipeline
 
@@ -89,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Planner Foundation | 3/3 | Complete   | 2026-04-01 |
-| 2. Feasibility and Grounding | 2/3 | In Progress|  |
+| 2. Feasibility and Grounding | 3/3 | Complete   | 2026-04-10 |
 | 3. Cost and Transparency Layer | 0/2 | Not started | - |
 | 4. Plan Consumption Experience | 0/2 | Not started | - |
 
@@ -99,7 +99,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 **Goal:** Captured for future planning
 **Requirements:** TBD
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] TBD (promote with -review-backlog when ready)

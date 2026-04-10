@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { DestinationContext } from "../../retrieval/types";
 import type { PlanResponse } from "../../planner/contracts/schemas";
+import { BudgetTier, TripStyle } from "../../planner/contracts/enums";
 import { checkTimeOverlaps } from "../rules/time-overlap";
 import { checkBudgetAlignment } from "../rules/budget-alignment";
 import { validateItinerary } from "../validate-itinerary";
@@ -11,22 +12,17 @@ import { feasibilityWarningSchema } from "../types";
 // Test helpers
 // ---------------------------------------------------------------------------
 
+type ItemShape = {
+  name: { vi: string; en: string };
+  fit_reason: { vi: string; en: string };
+  rough_time_signal: { vi: string; en: string };
+  rough_cost_signal: { vi: string; en: string };
+};
+
 function makePlanResponse(overrides?: {
-  budgetTier?: "economy" | "standard" | "comfort";
-  morningItems?: Array<{
-    name: { vi: string; en: string };
-    fit_reason: { vi: string; en: string };
-    rough_time_signal: { vi: string; en: string };
-    rough_cost_signal: { vi: string; en: string };
-  }>;
-  afternoonItems?: typeof overrides extends object
-    ? Array<{
-        name: { vi: string; en: string };
-        fit_reason: { vi: string; en: string };
-        rough_time_signal: { vi: string; en: string };
-        rough_cost_signal: { vi: string; en: string };
-      }>
-    : never;
+  budgetTier?: BudgetTier;
+  morningItems?: ItemShape[];
+  afternoonItems?: ItemShape[];
 }): PlanResponse {
   const morningItems = overrides?.morningItems ?? [
     {
@@ -53,8 +49,9 @@ function makePlanResponse(overrides?: {
       destination_id: "hanoi-ha-noi",
       start_date: "2026-04-10",
       end_date: "2026-04-11",
-      trip_style: "weekend_getaway" as PlanResponse["plan"]["trip_style"],
-      budget_tier: overrides?.budgetTier ?? "standard",
+      trip_style: TripStyle.WeekendGetaway,
+      budget_tier: overrides?.budgetTier ?? BudgetTier.Standard,
+      feasibility_warnings: [],
       start_city: undefined,
       why_best: [
         { vi: "Lý do 1", en: "Reason 1" },
@@ -135,7 +132,7 @@ describe("time_overlap rule", () => {
 describe("budget_alignment rule", () => {
   it("triggers warning when economy tier has a high-cost item", () => {
     const plan = makePlanResponse({
-      budgetTier: "economy",
+      budgetTier: BudgetTier.Economy,
       morningItems: [makeItem("Luxury experience", "high")],
     });
 
@@ -149,7 +146,7 @@ describe("budget_alignment rule", () => {
 
   it("returns no budget warning for comfort tier with medium and high items", () => {
     const plan = makePlanResponse({
-      budgetTier: "comfort",
+      budgetTier: BudgetTier.Comfort,
       morningItems: [makeItem("Boutique hotel breakfast", "medium")],
       afternoonItems: [makeItem("Premium tour", "high")],
     });
@@ -179,7 +176,7 @@ describe("validateItinerary", () => {
     // Create a plan with 5 items in morning to trigger 1 time_overlap warning,
     // then add high-cost economy items to trigger more budget warnings.
     const plan = makePlanResponse({
-      budgetTier: "economy",
+      budgetTier: BudgetTier.Economy,
       morningItems: [
         makeItem("High cost 1", "high"),
         makeItem("High cost 2", "high"),
@@ -200,7 +197,7 @@ describe("validateItinerary", () => {
 
   it("every warning has valid shape with non-empty bilingual message", () => {
     const plan = makePlanResponse({
-      budgetTier: "economy",
+      budgetTier: BudgetTier.Economy,
       morningItems: [
         makeItem("High cost activity", "high"),
         makeItem("Another high cost activity", "high"),
@@ -230,8 +227,9 @@ describe("validateItinerary", () => {
         destination_id: "hanoi-ha-noi",
         start_date: "2026-04-10",
         end_date: "2026-04-10",
-        trip_style: "weekend_getaway" as PlanResponse["plan"]["trip_style"],
-        budget_tier: "economy",
+        trip_style: TripStyle.WeekendGetaway,
+        budget_tier: BudgetTier.Economy,
+        feasibility_warnings: [],
         start_city: undefined,
         why_best: [
           { vi: "R1", en: "R1" },

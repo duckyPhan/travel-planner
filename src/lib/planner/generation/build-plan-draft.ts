@@ -6,6 +6,7 @@ import {
   type PlanResponse,
 } from "../contracts/schemas";
 import { scoreOneBest, type ScoreCandidate } from "../scoring/score-one-best";
+import type { DestinationContext } from "../../retrieval/types";
 
 type BilingualText = {
   vi: string;
@@ -319,6 +320,153 @@ export function buildPlanDraft(request: PlanRequest): PlanResponse {
         v2_market_accuracy_note:
           "Market-accurate pricing is explicitly planned for v2 with dedicated data collection.",
       },
+      feasibility_warnings: [],
+    },
+  };
+}
+
+/**
+ * Builds a plan draft enriched with curated destination context data.
+ * When context is provided, replaces generic template items with real POI
+ * and restaurant data from the retrieval layer.
+ * When context is null, falls back to the original template logic via buildPlanDraft.
+ */
+export function buildEnrichedPlanDraft(
+  request: PlanRequest,
+  context: DestinationContext | null,
+): PlanResponse {
+  if (!context) {
+    return buildPlanDraft(request);
+  }
+
+  // Use base draft for structure (scoring, why_best, assumptions, etc.)
+  const baseDraft = buildPlanDraft(request);
+  const resolvedBudgetTier =
+    baseDraft.plan.budget_tier ?? inferBudgetTier(request.trip_style);
+  const signals = budgetSignals(resolvedBudgetTier);
+  const dayCount = countTripDays(request.start_date, request.end_date);
+
+  // Select POIs and restaurants from context — rotate across days to avoid repetition
+  const pois = context.pois;
+  const restaurants = context.restaurants;
+
+  const enrichedDays: PlanResponse["plan"]["days"] = Array.from({
+    length: dayCount,
+  }).map((_, dayIndex) => {
+    const dayNumber = dayIndex + 1;
+
+    // Select morning POI(s) — best_for: morning
+    const morningPois = pois.filter((p) => p.best_for.includes("morning"));
+    const morningIndex = dayIndex % Math.max(morningPois.length, 1);
+    const morningPoi = morningPois[morningIndex];
+
+    // Select afternoon items — best_for: afternoon (mix of POIs and restaurants)
+    const afternoonPois = pois.filter((p) => p.best_for.includes("afternoon"));
+    const afternoonPoi =
+      afternoonPois[(dayIndex + 1) % Math.max(afternoonPois.length, 1)];
+    const afternoonRestaurant =
+      restaurants.find((r) => r.best_for.includes("afternoon")) ??
+      restaurants[0];
+
+    // Select evening restaurant
+    const eveningRestaurant =
+      restaurants.find((r) => r.best_for.includes("evening")) ??
+      restaurants[restaurants.length - 1] ??
+      restaurants[0];
+
+    const morningItems: PlanResponse["plan"]["days"][0]["blocks"]["morning"] =
+      morningPoi
+        ? [
+            {
+              name: morningPoi.name,
+              fit_reason: morningPoi.fit_reason,
+              rough_time_signal: morningPoi.rough_time_signal,
+              rough_cost_signal: morningPoi.rough_cost_signal,
+            },
+          ]
+        : [
+            {
+              name: {
+                vi: `Đi bộ buổi sáng tại ${context.destination_id}`,
+                en: `Morning walk at ${context.destination_id}`,
+              },
+              fit_reason: {
+                vi: "Mở ngày nhẹ nhàng để nắm địa bàn.",
+                en: "Starts the day with low-friction orientation.",
+              },
+              rough_time_signal: { vi: "1-2 giờ", en: "1-2 hours" },
+              rough_cost_signal: signals.morning,
+            },
+          ];
+
+    const afternoonItems: PlanResponse["plan"]["days"][0]["blocks"]["afternoon"] =
+      [];
+    if (afternoonPoi) {
+      afternoonItems.push({
+        name: afternoonPoi.name,
+        fit_reason: afternoonPoi.fit_reason,
+        rough_time_signal: afternoonPoi.rough_time_signal,
+        rough_cost_signal: afternoonPoi.rough_cost_signal,
+      });
+    }
+    if (afternoonRestaurant) {
+      afternoonItems.push({
+        name: afternoonRestaurant.name,
+        fit_reason: afternoonRestaurant.fit_reason,
+        rough_time_signal: afternoonRestaurant.rough_time_signal,
+        rough_cost_signal: afternoonRestaurant.rough_cost_signal,
+      });
+    }
+    if (afternoonItems.length === 0) {
+      afternoonItems.push({
+        name: { vi: "Trải nghiệm văn hóa buổi chiều", en: "Culture experience afternoon" },
+        fit_reason: { vi: "Thêm chiều sâu văn hóa.", en: "Adds cultural depth." },
+        rough_time_signal: { vi: "2-3 giờ", en: "2-3 hours" },
+        rough_cost_signal: signals.afternoon,
+      });
+    }
+
+    const eveningItems: PlanResponse["plan"]["days"][0]["blocks"]["evening"] =
+      eveningRestaurant
+        ? [
+            {
+              name: eveningRestaurant.name,
+              fit_reason: eveningRestaurant.fit_reason,
+              rough_time_signal: eveningRestaurant.rough_time_signal,
+              rough_cost_signal: eveningRestaurant.rough_cost_signal,
+            },
+          ]
+        : [
+            {
+              name: { vi: "Ăn tối và thư giãn", en: "Dinner and relaxed evening" },
+              fit_reason: {
+                vi: "Chốt ngày ở khu tiện dịch vụ.",
+                en: "Ends in service-dense areas.",
+              },
+              rough_time_signal: { vi: "2-3 giờ", en: "2-3 hours" },
+              rough_cost_signal: signals.evening,
+            },
+          ];
+
+    return {
+      day_number: dayNumber,
+      title: baseDraft.plan.days[dayIndex]?.title ?? {
+        vi: `Ngày ${dayNumber}`,
+        en: `Day ${dayNumber}`,
+      },
+      blocks: {
+        morning: morningItems,
+        afternoon: afternoonItems,
+        evening: eveningItems,
+      },
+    };
+  });
+
+  return {
+    ...baseDraft,
+    plan: {
+      ...baseDraft.plan,
+      days: enrichedDays,
     },
   };
 }

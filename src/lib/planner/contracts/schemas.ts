@@ -5,6 +5,7 @@ import {
   NON_VIETNAM_DESTINATION_MESSAGE,
   isVietnamDestinationId,
 } from "./destinations";
+import { feasibilityWarningSchema } from "../../policy/types";
 
 export const PLANNER_SCHEMA_VERSION = "1.0.0";
 
@@ -87,6 +88,9 @@ export const planResponseSchema = z
         assumptions: z.array(bilingualTextSchema),
         days: z.array(planDaySchema).min(1),
         estimate_notice: estimateNoticeSchema,
+        feasibility_warnings: z
+          .array(feasibilityWarningSchema)
+          .default([]),
       })
       .strict(),
   })

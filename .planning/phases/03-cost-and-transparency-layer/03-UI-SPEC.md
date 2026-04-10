@@ -1,7 +1,8 @@
 ---
 phase: 3
 slug: cost-and-transparency-layer
-status: draft
+status: approved
+reviewed_at: 2026-04-10
 shadcn_initialized: false
 preset: none
 created: 2026-04-10
@@ -50,11 +51,13 @@ Exceptions: touch targets for regenerate controls already use py-3 (12px vertica
 
 Match existing codebase patterns exactly. Do not introduce new type sizes.
 
+Two weights only: 400 (font-normal) for all body, label, and badge text; 700 (font-bold) for headings, day totals, grand total display, and section title.
+
 | Role | Size | Weight | Line Height | Usage |
 |------|------|--------|-------------|-------|
-| Body | 14px (text-sm) | 400 (normal) | 1.5 | Item fit_reason, cost range text, caveat copy |
-| Label | 12px (text-xs) | 500 (font-medium) | 1.5 | Section headers (uppercase tracking-wide), badge text, freshness note |
-| Heading | 18px (text-lg) | 600 (font-semibold) | 1.2 | Day card titles, section headings (e.g. "Cost Summary") |
+| Body | 14px (text-sm) | 400 (font-normal) | 1.5 | Item fit_reason, cost range text, caveat copy, category row amounts |
+| Label | 12px (text-xs) | 400 (font-normal) | 1.5 | Section headers (uppercase tracking-wide), badge text, freshness note |
+| Heading | 18px (text-lg) | 700 (font-bold) | 1.2 | Day card titles, section headings (e.g. "Cost Summary"), Grand Total label |
 | Display | 24px (text-2xl) | 700 (font-bold) | 1.2 | Grand total cost figure only |
 
 **Bilingual note:** All cost copy, confidence labels, and caveats must carry both `vi` and `en` variants following the `BilingualText` schema established in Phase 1 (D-08). Render based on `navigator.language.startsWith("vi")`.
@@ -92,7 +95,7 @@ Read-only inline badge. Rendered adjacent to cost range figures.
 
 ```
 Structure:
-  <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium
+  <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-normal
     {variant-classes}">
     {label}
   </span>
@@ -129,11 +132,11 @@ Per-day total shown at the bottom of each ItineraryDayCard.
 ```
 Structure:
   <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
-    <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+    <span className="text-xs font-normal text-gray-500 uppercase tracking-wide">
       {en: "Day total" / vi: "Tổng ngày"}
     </span>
     <div className="flex items-center gap-2">
-      <span className="text-sm font-semibold text-gray-900">
+      <span className="text-sm font-bold text-gray-900">
         {day_min_vnd}–{day_max_vnd} VND
       </span>
       <ConfidenceBadge variant={day_confidence} />
@@ -150,7 +153,7 @@ Dedicated summary panel rendered after all day cards, before the existing estima
 ```
 Structure:
   <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
-    <h3 className="text-lg font-semibold text-gray-900 mb-4">
+    <h3 className="text-lg font-bold text-gray-900 mb-4">
       {en: "Trip Cost Summary" / vi: "Tóm tắt chi phí chuyến đi"}
     </h3>
 
@@ -169,7 +172,7 @@ Structure:
 
     {/* Separator */}
     <div className="border-t border-gray-200 pt-3 flex items-center justify-between">
-      <span className="text-sm font-semibold text-gray-700">
+      <span className="text-lg font-bold text-gray-700">
         {en: "Grand Total" / vi: "Tổng cộng"}
       </span>
       <div className="flex items-center gap-2">
@@ -195,7 +198,7 @@ Extend the existing amber panel to include structured assumptions and freshness 
 ```
 Structure:
   <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-    <p className="text-sm font-medium text-amber-900 mb-1">
+    <p className="text-sm font-normal text-amber-900 mb-1">
       {estimate_notice.en or .vi}
     </p>
     {/* Assumptions list — new in Phase 3 */}
@@ -311,6 +314,7 @@ No external component registries used. All components are Tailwind utility compo
 | Existing bg-white card pattern for cost section | itinerary-day-card.tsx codebase scan |
 | Existing amber panel for estimate notice | itinerary-view.tsx codebase scan |
 | Tailwind v4 utility-only approach | postcss.config.mjs, globals.css, package.json codebase scan |
+| Typography collapsed to 2 weights (400, 700) | gsd-ui-checker revision — 2026-04-10 |
 
 ---
 

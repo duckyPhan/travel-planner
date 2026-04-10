@@ -19,8 +19,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PLAN-01**: User can generate one best travel plan for the specified Vietnam trip (single-plan strategy)
 - [x] **PLAN-02**: User receives day-by-day itinerary with clear daily sequence
 - [x] **PLAN-03**: User receives food and activity suggestions aligned to each day and location
-- [ ] **PLAN-04**: User receives stay recommendations suitable for destination and trip style
-- [ ] **PLAN-05**: User receives transport suggestions between relevant locations/stops
+- [x] **PLAN-04**: User receives stay recommendations suitable for destination and trip style
+- [x] **PLAN-05**: User receives transport suggestions between relevant locations/stops
 
 ### Cost & Transparency
 
@@ -73,8 +73,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PLAN-01 | Phase 1 | Complete |
 | PLAN-02 | Phase 1 | Complete |
 | PLAN-03 | Phase 2 | Complete |
-| PLAN-04 | Phase 2 | Pending |
-| PLAN-05 | Phase 2 | Pending |
+| PLAN-04 | Phase 2 | Complete |
+| PLAN-05 | Phase 2 | Complete |
 | COST-01 | Phase 3 | Pending |
 | COST-02 | Phase 3 | Pending |
 | DELV-01 | Phase 1 | Complete |

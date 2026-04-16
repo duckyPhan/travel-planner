@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Phase 03 context gathered
-last_updated: "2026-04-10T07:49:10.632Z"
-last_activity: 2026-04-10
+status: executing
+stopped_at: Completed 03-01-PLAN.md
+last_updated: "2026-04-16T04:27:14.948Z"
+last_activity: 2026-04-16
 progress:
   total_phases: 5
   completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 8
+  completed_plans: 7
   percent: 33
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-27)
 
 **Core value:** Anyone can get a useful, complete Vietnam holiday plan quickly without needing prior planning experience.
-**Current focus:** Phase 02 — feasibility-and-grounding
+**Current focus:** Phase 03 — cost-and-transparency-layer
 
 ## Current Position
 
-Phase: 999.1
-Plan: Not started
-Status: Phase complete — ready for verification
-Last activity: 2026-04-10
+Phase: 03 (cost-and-transparency-layer) — EXECUTING
+Plan: 2 of 2
+Status: Ready to execute
+Last activity: 2026-04-16
 
 Progress: [███░░░░░░░] 33%
 
@@ -61,6 +61,7 @@ Progress: [███░░░░░░░] 33%
 | Phase 02 P02 | 4 min | 2 tasks | 3 files |
 | Phase 02 P03 | 9 min | 3 tasks | 10 files |
 | Phase 02 P01 | 15 min | 3 tasks | 23 files |
+| Phase 03 P01 | 4 min | 3 tasks | 25 files |
 
 ## Accumulated Context
 
@@ -84,6 +85,10 @@ Recent decisions affecting current work:
 - [Phase 02]: feasibility_warnings uses Zod .default([]) making schema extension backward-compatible for all existing callers
 - [Phase 02]: Lazy dynamic import per destination file for code-splitting; getDestinationContext returns null for unknown IDs
 - [Phase 02]: destinationContextSchema enforces min(5) POIs, min(3) restaurants, min(2) hotels at Zod level, confirmed by parameterized Vitest tests
+- [Phase 03]: Plan 03-01: Confidence tiers derived from max-normalized midpoint delta (<=20% high, <=50% medium, >50% low) with zero-midpoint safety
+- [Phase 03]: Plan 03-01: Uniform v1 cost benchmarks across all 20 destinations; per-destination calibration deferred to v2
+- [Phase 03]: Plan 03-01: Cost estimation runs as non-blocking Step 4; curated tables mirror themselves as AI input placeholder until OpenAI client is wired
+- [Phase 03]: Plan 03-01: Per-day total excludes accommodation (food+activities+transport only); accommodation is a single per-trip line added once to grand_total
 
 ### Pending Todos
 
@@ -95,6 +100,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-10T07:49:10.629Z
-Stopped at: Phase 03 context gathered
-Resume file: .planning/phases/03-cost-and-transparency-layer/03-CONTEXT.md
+Last session: 2026-04-16T04:27:14.945Z
+Stopped at: Completed 03-01-PLAN.md
+Resume file: None

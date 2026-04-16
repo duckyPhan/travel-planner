@@ -174,4 +174,26 @@ export const quangBinhDongHoiContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { costEstimateTablesSchema } from "../planner/cost/types";
+
 export const bilingualLabelSchema = z
   .object({
     vi: z.string().min(1),
@@ -81,6 +83,7 @@ export const destinationContextSchema = z
     restaurants: z.array(restaurantSchema).min(3),
     hotels: z.array(hotelSchema).min(2),
     transport_routes: z.array(transportRouteSchema),
+    cost_estimate_tables: costEstimateTablesSchema.optional(),
   })
   .strict();
 

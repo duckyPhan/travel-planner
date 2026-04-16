@@ -64,7 +64,7 @@ Plans:
 
 Plans:
 - [x] 03-01: Implement directional cost engine and per-day breakdown model
-- [ ] 03-02: Add confidence/freshness labeling and transparency UI messaging
+- [x] 03-02: Add confidence/freshness labeling and transparency UI messaging
 
 ### Phase 4: Plan Consumption Experience
 **Goal**: Generated plans are easy to understand, review, and share for real trip planning usage

@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Planner Foundation** - Build input flow and one-best itinerary generation contracts (completed 2026-04-01)
 - [x] **Phase 2: Feasibility and Grounding** - Add retrieval/tool grounding and feasibility validation for practical plans (completed 2026-04-10)
-- [ ] **Phase 3: Cost and Transparency Layer** - Deliver directional cost estimation with explicit assumptions and confidence labels
+- [x] **Phase 3: Cost and Transparency Layer** - Deliver directional cost estimation with explicit assumptions and confidence labels (completed 2026-04-16)
 - [ ] **Phase 4: Plan Consumption Experience** - Improve itinerary readability, map context, and plan sharing ergonomics
 
 ## Phase Details
@@ -90,7 +90,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Planner Foundation | 3/3 | Complete   | 2026-04-01 |
 | 2. Feasibility and Grounding | 3/3 | Complete   | 2026-04-10 |
-| 3. Cost and Transparency Layer | 0/2 | Not started | - |
+| 3. Cost and Transparency Layer | 2/2 | Complete   | 2026-04-16 |
 | 4. Plan Consumption Experience | 0/2 | Not started | - |
 
 ## Backlog

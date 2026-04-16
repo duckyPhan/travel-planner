@@ -1,9 +1,16 @@
 "use client";
 
-import type { PlanDay, ItineraryItem } from "@/lib/planner/contracts/schemas";
+import type { PlanDay, ItineraryItem, CostRange } from "@/lib/planner/contracts/schemas";
+import { DayCostRow } from "./day-cost-row";
+import { ConfidenceBadge } from "./confidence-badge";
 
 interface ItineraryDayCardProps {
   day: PlanDay;
+  dayCost?: CostRange;
+}
+
+function formatVnd(amount: number): string {
+  return amount.toLocaleString(undefined, { style: "decimal", maximumFractionDigits: 0 });
 }
 
 function ItineraryItemComponent({ item }: { item: ItineraryItem }) {
@@ -21,15 +28,22 @@ function ItineraryItemComponent({ item }: { item: ItineraryItem }) {
         <span>
           {isVietnamese ? item.rough_time_signal.vi : item.rough_time_signal.en}
         </span>
-        <span>
+        <span className="flex items-center gap-1">
           {isVietnamese ? item.rough_cost_signal.vi : item.rough_cost_signal.en}
+          {item.cost_range && (
+            <>
+              {" · "}
+              {formatVnd(item.cost_range.min_vnd)}–{formatVnd(item.cost_range.max_vnd)} VND
+              <ConfidenceBadge variant={item.cost_range.confidence} />
+            </>
+          )}
         </span>
       </div>
     </div>
   );
 }
 
-export function ItineraryDayCard({ day }: ItineraryDayCardProps) {
+export function ItineraryDayCard({ day, dayCost }: ItineraryDayCardProps) {
   const isVietnamese = typeof navigator !== "undefined" && navigator.language.startsWith("vi");
 
   return (
@@ -85,6 +99,8 @@ export function ItineraryDayCard({ day }: ItineraryDayCardProps) {
           )}
         </div>
       </div>
+
+      {dayCost && <DayCostRow dayCost={dayCost} />}
     </div>
   );
 }

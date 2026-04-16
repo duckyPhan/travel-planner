@@ -2,6 +2,7 @@
 
 import type { PlanResponse } from "@/lib/planner/contracts/schemas";
 import { ItineraryDayCard } from "./itinerary-day-card";
+import { CostSummarySection } from "./cost-summary-section";
 import { RegenerateControls } from "./regenerate-controls";
 import { RegenerateMode } from "@/lib/planner/contracts/enums";
 
@@ -54,17 +55,33 @@ export function ItineraryView({ response, onRegenerate, isRegenerating }: Itiner
       <div>
         <h3 className="text-xl font-semibold mb-4">Your Itinerary</h3>
         <div className="space-y-4">
-          {plan.days.map((day) => (
-            <ItineraryDayCard key={day.day_number} day={day} />
+          {plan.days.map((day, idx) => (
+            <ItineraryDayCard
+              key={day.day_number}
+              day={day}
+              dayCost={plan.cost_breakdown?.per_day[idx]?.total}
+            />
           ))}
         </div>
       </div>
 
+      {/* Cost Summary — shown only when cost_breakdown is available */}
+      {plan.cost_breakdown && (
+        <CostSummarySection costBreakdown={plan.cost_breakdown} />
+      )}
+
       {/* Estimate Notice */}
       <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-        <p className="text-sm text-amber-800">
+        <p className="text-sm font-normal text-amber-900 mb-1">
           {isVietnamese ? plan.estimate_notice.vi : plan.estimate_notice.en}
         </p>
+        {plan.cost_breakdown?.cost_assumptions && plan.cost_breakdown.cost_assumptions.length > 0 && (
+          <ul className="mt-2 space-y-1">
+            {plan.cost_breakdown.cost_assumptions.map((assumption, idx) => (
+              <li key={idx} className="text-xs text-amber-800">· {assumption}</li>
+            ))}
+          </ul>
+        )}
         <p className="text-xs text-amber-700 mt-2">
           {plan.estimate_notice.v2_market_accuracy_note}
         </p>

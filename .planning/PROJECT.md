@@ -12,13 +12,13 @@ Anyone can get a useful, complete Vietnam holiday plan quickly without needing p
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] User can input destination, date window, optional budget, and optional start city (Validated in Phase 1: Planner Foundation)
+- [x] User receives one best travel plan suggestion (not multiple option tiers) (Validated in Phase 1: Planner Foundation)
+- [x] Plan includes day-by-day itinerary, stay, transport, food/activities, and estimated total cost (Validated in Phase 3: Cost and Transparency Layer)
 
 ### Active
 
-- [ ] User can input destination, date window, optional budget, and optional start city
-- [ ] User receives one best travel plan suggestion (not multiple option tiers)
-- [ ] Plan includes day-by-day itinerary, stay, transport, food/activities, and estimated total cost
+(None — all v1.0 validated requirements complete. Phase 4 adds consumption UX.)
 
 ### Out of Scope
 
@@ -66,4 +66,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-27 after initialization*
+*Last updated: 2026-04-16 after Phase 3 completion — directional cost engine and transparency UI delivered end-to-end.*

@@ -18,7 +18,7 @@ Anyone can get a useful, complete Vietnam holiday plan quickly without needing p
 
 ### Active
 
-(None — all v1.0 validated requirements complete. Phase 4 adds consumption UX.)
+- [ ] All UI components must follow the design system defined in DESIGN.md (Airbnb-inspired: warm near-black text #222222, Rausch Red #ff385c accent, three-layer card shadows, generous border-radius 8px-32px, Cereal VF typography at weight 500-700). This requirement shapes Phase 4 and all future UI work.
 
 ### Out of Scope
 
@@ -66,4 +66,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-16 after Phase 3 completion — directional cost engine and transparency UI delivered end-to-end.*
+*Last updated: 2026-04-17 — added DESIGN.md design system as Active requirement for Phase 4+.*

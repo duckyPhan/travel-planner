@@ -16,6 +16,7 @@ export const quangNamHoiAnContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "evening"],
       weather_sensitive: false,
+      coordinates: { lat: 15.8794, lng: 108.326 },
     },
     {
       id: "japanese-covered-bridge",
@@ -30,6 +31,7 @@ export const quangNamHoiAnContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon", "evening"],
       weather_sensitive: false,
+      coordinates: { lat: 15.8778, lng: 108.3245 },
     },
     {
       id: "an-bang-beach",
@@ -44,6 +46,7 @@ export const quangNamHoiAnContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 15.905, lng: 108.35 },
     },
     {
       id: "lantern-making-workshop",
@@ -58,6 +61,7 @@ export const quangNamHoiAnContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 15.879, lng: 108.3255 },
     },
     {
       id: "my-son-sanctuary",
@@ -72,6 +76,7 @@ export const quangNamHoiAnContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 15.7634, lng: 108.1214 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const quangNamHoiAnContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 15.878, lng: 108.327 },
     },
     {
       id: "banh-mi-phuong",
@@ -100,6 +106,7 @@ export const quangNamHoiAnContext: DestinationContext = {
       rough_time_signal: { vi: "15-20 phút", en: "15-20 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 15.881, lng: 108.328 },
     },
     {
       id: "white-rose-restaurant",
@@ -113,6 +120,7 @@ export const quangNamHoiAnContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 15.885, lng: 108.33 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const quangNamHoiAnContext: DestinationContext = {
         en: "5-star resort on the Thu Bon River in Hoi An architecture, walking distance to the ancient town",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 15.877, lng: 108.324 },
     },
     {
       id: "hoi-an-historic-hotel",
@@ -137,6 +146,7 @@ export const quangNamHoiAnContext: DestinationContext = {
         en: "4-star hotel with traditional Hoi An architecture in the heart of the ancient town, convenient for sightseeing",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 15.8785, lng: 108.3265 },
     },
     {
       id: "sunflower-hotel-hoi-an",
@@ -148,6 +158,7 @@ export const quangNamHoiAnContext: DestinationContext = {
         en: "Affordable mini hotel near the ancient town, clean rooms with breakfast included, ideal for budget travelers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 15.882, lng: 108.329 },
     },
   ],
   transport_routes: [

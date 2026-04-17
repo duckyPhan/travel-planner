@@ -16,6 +16,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 20.25, lng: 105.899 },
     },
     {
       id: "tam-coc-bich-dong",
@@ -30,6 +31,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 20.215, lng: 105.92 },
     },
     {
       id: "bai-dinh-pagoda",
@@ -44,6 +46,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 20.27, lng: 105.87 },
     },
     {
       id: "hoa-lu-ancient-capital",
@@ -58,6 +61,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 20.275, lng: 105.91 },
     },
     {
       id: "mua-cave-ninh-binh",
@@ -72,6 +76,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 20.218, lng: 105.918 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 20.253, lng: 105.975 },
     },
     {
       id: "thit-de-ninh-binh",
@@ -100,6 +106,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 20.26, lng: 105.915 },
     },
     {
       id: "bun-moc-ninh-binh",
@@ -113,6 +120,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 20.254, lng: 105.974 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
         en: "Luxury resort in the buffer zone of Van Long nature reserve, lakeside villas with views of limestone karsts",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 20.34, lng: 105.865 },
     },
     {
       id: "ninh-binh-hidden-charm",
@@ -137,6 +146,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
         en: "4-star hotel with traditional architecture overlooking Tam Coc countryside, pool and convenient boat pedaling service",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 20.22, lng: 105.925 },
     },
     {
       id: "tam-coc-rice-fields-resort",
@@ -148,6 +158,7 @@ export const ninhBinhNinhBinhContext: DestinationContext = {
         en: "Small homestay/resort among green Tam Coc rice fields, peaceful countryside atmosphere, affordable price",
       },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
+      coordinates: { lat: 20.216, lng: 105.921 },
     },
   ],
   transport_routes: [

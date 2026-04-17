@@ -16,6 +16,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.7725, lng: 106.698 },
     },
     {
       id: "reunification-palace",
@@ -30,6 +31,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.7769, lng: 106.6953 },
     },
     {
       id: "cu-chi-tunnels",
@@ -44,6 +46,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 11.1417, lng: 106.4626 },
     },
     {
       id: "bui-vien-walking-street",
@@ -58,6 +61,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["evening"],
       weather_sensitive: false,
+      coordinates: { lat: 10.7681, lng: 106.6938 },
     },
     {
       id: "war-remnants-museum",
@@ -72,6 +76,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.7794, lng: 106.6922 },
     },
     {
       id: "notre-dame-cathedral",
@@ -86,6 +91,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.7798, lng: 106.699 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["morning", "afternoon", "evening"],
+      coordinates: { lat: 10.774, lng: 106.697 },
     },
     {
       id: "pho-hoa-pasteur",
@@ -114,6 +121,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 10.782, lng: 106.693 },
     },
     {
       id: "com-tam-ba-ghien",
@@ -127,6 +135,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 10.783, lng: 106.6935 },
     },
   ],
   hotels: [
@@ -140,6 +149,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
         en: "60-year historic 5-star hotel in central District 1, once favored by international journalists during the war",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 10.7762, lng: 106.7019 },
     },
     {
       id: "the-common-room-project",
@@ -151,6 +161,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
         en: "Creative design hostel in central District 1, ideal for young travelers wanting to connect and save money",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 10.77, lng: 106.695 },
     },
     {
       id: "rex-hotel-saigon",
@@ -162,6 +173,7 @@ export const hoChiMinhThanhPhoHoChiMinhContext: DestinationContext = {
         en: "Traditional 4-star hotel in the center, famous for war-era press briefings, prime District 1 location",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 10.7761, lng: 106.7 },
     },
   ],
   transport_routes: [

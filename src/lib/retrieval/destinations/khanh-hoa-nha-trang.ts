@@ -16,6 +16,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí đến thấp", en: "free to low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 12.245, lng: 109.196 },
     },
     {
       id: "po-nagar-towers",
@@ -30,6 +31,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 12.2655, lng: 109.1948 },
     },
     {
       id: "vinpearl-land-nha-trang",
@@ -44,6 +46,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_cost_signal: { vi: "cao", en: "high" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 12.2225, lng: 109.2094 },
     },
     {
       id: "hon-mun-island",
@@ -58,6 +61,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 12.17, lng: 109.28 },
     },
     {
       id: "long-son-pagoda",
@@ -72,6 +76,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 12.253, lng: 109.184 },
     },
     {
       id: "dam-market-nha-trang",
@@ -86,6 +91,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 12.248, lng: 109.192 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 12.246, lng: 109.195 },
     },
     {
       id: "quan-bun-cha-ca-nha-trang",
@@ -114,6 +121,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 12.247, lng: 109.194 },
     },
     {
       id: "louisiane-brewhouse",
@@ -127,6 +135,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
       rough_time_signal: { vi: "1.5-2 giờ", en: "1.5-2 hours" },
       rough_cost_signal: { vi: "trung bình đến cao", en: "medium to high" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 12.235, lng: 109.195 },
     },
   ],
   hotels: [
@@ -140,6 +149,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
         en: "5-star resort on a quieter private beach away from the center, includes transfers from the port",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 12.29, lng: 109.21 },
     },
     {
       id: "the-anam-nha-trang",
@@ -151,6 +161,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
         en: "Luxury resort inspired by Indochine architecture with private beach and spacious grounds",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 11.998, lng: 109.22 },
     },
     {
       id: "sea-view-hotel-nha-trang",
@@ -162,6 +173,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
         en: "3-4 star hotel directly on Tran Phu Beach with beautiful sea views and reasonable prices",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 12.244, lng: 109.1955 },
     },
     {
       id: "backpackers-nha-trang",
@@ -173,6 +185,7 @@ export const khanhHoaNhaTrangContext: DestinationContext = {
         en: "Budget hostel near the beach with diving and island tour services, suitable for young travelers and backpackers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 12.2465, lng: 109.1945 },
     },
   ],
   transport_routes: [

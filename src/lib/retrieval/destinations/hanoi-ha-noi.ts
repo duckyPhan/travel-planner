@@ -16,6 +16,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 21.0285, lng: 105.8542 },
     },
     {
       id: "temple-of-literature",
@@ -30,6 +31,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 21.0276, lng: 105.8359 },
     },
     {
       id: "old-quarter",
@@ -44,6 +46,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 21.034, lng: 105.852 },
     },
     {
       id: "ho-chi-minh-mausoleum",
@@ -58,6 +61,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 21.0369, lng: 105.8348 },
     },
     {
       id: "west-lake",
@@ -72,6 +76,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 21.0588, lng: 105.8235 },
     },
     {
       id: "hoa-lo-prison",
@@ -86,6 +91,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 21.0253, lng: 105.8477 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 21.013, lng: 105.8383 },
     },
     {
       id: "pho-thin-bo-ho",
@@ -114,6 +121,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 21.029, lng: 105.853 },
     },
     {
       id: "cha-ca-la-vong",
@@ -127,6 +135,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 21.035, lng: 105.849 },
     },
     {
       id: "banh-mi-25",
@@ -140,6 +149,7 @@ export const hanoiHaNoiContext: DestinationContext = {
       rough_time_signal: { vi: "15-20 phút", en: "15-20 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 21.033, lng: 105.851 },
     },
   ],
   hotels: [
@@ -153,6 +163,7 @@ export const hanoiHaNoiContext: DestinationContext = {
         en: "Located right in the Old Quarter, walkable to major attractions and street food",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 21.0335, lng: 105.8515 },
     },
     {
       id: "hanoi-hostel-old-quarter",
@@ -164,6 +175,7 @@ export const hanoiHaNoiContext: DestinationContext = {
         en: "Budget dorm accommodation right in the Old Quarter, ideal for backpackers and budget travelers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 21.034, lng: 105.852 },
     },
     {
       id: "sofitel-legend-metropole",
@@ -175,6 +187,7 @@ export const hanoiHaNoiContext: DestinationContext = {
         en: "Legendary 5-star heritage hotel from the French colonial era, the most luxurious experience in Hanoi",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 21.0245, lng: 105.8565 },
     },
   ],
   transport_routes: [

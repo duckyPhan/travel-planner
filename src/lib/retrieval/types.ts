@@ -51,6 +51,13 @@ export const restaurantSchema = z
     rough_time_signal: bilingualLabelSchema,
     rough_cost_signal: bilingualLabelSchema,
     best_for: z.array(z.enum(["morning", "afternoon", "evening"])),
+    coordinates: z
+      .object({
+        lat: z.number(),
+        lng: z.number(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
@@ -62,6 +69,13 @@ export const hotelSchema = z
     budget_tier: z.enum(["economy", "standard", "comfort"]),
     fit_reason: bilingualLabelSchema,
     rough_cost_signal: bilingualLabelSchema,
+    coordinates: z
+      .object({
+        lat: z.number(),
+        lng: z.number(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 

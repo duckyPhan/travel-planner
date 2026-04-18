@@ -16,6 +16,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 10.17, lng: 103.96 },
     },
     {
       id: "vinpearl-safari-phu-quoc",
@@ -30,6 +31,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
       rough_cost_signal: { vi: "cao", en: "high" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 10.34, lng: 103.86 },
     },
     {
       id: "phu-quoc-night-market",
@@ -44,6 +46,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["evening"],
       weather_sensitive: false,
+      coordinates: { lat: 10.216, lng: 103.958 },
     },
     {
       id: "dinh-cau-temple",
@@ -58,6 +61,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 10.217, lng: 103.956 },
     },
     {
       id: "sao-beach-phu-quoc",
@@ -72,6 +76,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 10.06, lng: 104.03 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
       rough_time_signal: { vi: "1.5-2 giờ", en: "1.5-2 hours" },
       rough_cost_signal: { vi: "trung bình đến cao", en: "medium to high" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 10.172, lng: 103.961 },
     },
     {
       id: "bun-quay-duong-dong",
@@ -100,6 +106,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 10.215, lng: 103.957 },
     },
     {
       id: "itaca-lounge-phu-quoc",
@@ -113,6 +120,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
       rough_time_signal: { vi: "1.5-2 giờ", en: "1.5-2 hours" },
       rough_cost_signal: { vi: "trung bình đến cao", en: "medium to high" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 10.175, lng: 103.959 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
         en: "Phu Quoc's top 5-star resort with private beach, world-class pool and premium spa on Long Beach",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 10.168, lng: 103.958 },
     },
     {
       id: "mango-bay-resort-phu-quoc",
@@ -137,6 +146,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
         en: "Eco-friendly resort on a quiet beach, bamboo bungalows in the forest, no wifi encourages digital detox",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 10.19, lng: 103.97 },
     },
     {
       id: "nine-station-hostel-phu-quoc",
@@ -148,6 +158,7 @@ export const kienGiangPhuQuocContext: DestinationContext = {
         en: "Central Duong Dong hostel near night market and ferry pier, rooftop pool and bar, ideal for active young travellers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 10.2155, lng: 103.9575 },
     },
   ],
   transport_routes: [

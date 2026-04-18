@@ -9,10 +9,6 @@ interface ItineraryDayCardProps {
   dayCost?: CostRange;
 }
 
-function formatVnd(amount: number): string {
-  return amount.toLocaleString(undefined, { style: "decimal", maximumFractionDigits: 0 });
-}
-
 function ItineraryItemComponent({ item }: { item: ItineraryItem }) {
   const isVietnamese = typeof navigator !== "undefined" && navigator.language.startsWith("vi");
 
@@ -33,8 +29,8 @@ function ItineraryItemComponent({ item }: { item: ItineraryItem }) {
           {item.cost_range && (
             <>
               {" · "}
-              {formatVnd(item.cost_range.min_vnd)}–{formatVnd(item.cost_range.max_vnd)} VND
-              <ConfidenceBadge variant={item.cost_range.confidence} />
+              {item.cost_range.min_vnd.toLocaleString()}–{item.cost_range.max_vnd.toLocaleString()} VND
+              <ConfidenceBadge level={item.cost_range.confidence} />
             </>
           )}
         </span>
@@ -55,7 +51,6 @@ export function ItineraryDayCard({ day, dayCost }: ItineraryDayCardProps) {
         <span className="text-sm text-gray-500">Day {day.day_number}</span>
       </div>
 
-      {/* Morning */}
       <div className="mb-4">
         <h4 className="text-sm font-medium text-gray-700 uppercase tracking-wide mb-2">
           Morning
@@ -70,7 +65,6 @@ export function ItineraryDayCard({ day, dayCost }: ItineraryDayCardProps) {
         </div>
       </div>
 
-      {/* Afternoon */}
       <div className="mb-4">
         <h4 className="text-sm font-medium text-gray-700 uppercase tracking-wide mb-2">
           Afternoon
@@ -85,7 +79,6 @@ export function ItineraryDayCard({ day, dayCost }: ItineraryDayCardProps) {
         </div>
       </div>
 
-      {/* Evening */}
       <div>
         <h4 className="text-sm font-medium text-gray-700 uppercase tracking-wide mb-2">
           Evening
@@ -100,7 +93,12 @@ export function ItineraryDayCard({ day, dayCost }: ItineraryDayCardProps) {
         </div>
       </div>
 
-      {dayCost && <DayCostRow dayCost={dayCost} />}
+      {dayCost && (
+        <DayCostRow
+          label={isVietnamese ? "Tổng ngày" : "Day total"}
+          value={`${dayCost.min_vnd.toLocaleString()}–${dayCost.max_vnd.toLocaleString()} VND`}
+        />
+      )}
     </div>
   );
 }

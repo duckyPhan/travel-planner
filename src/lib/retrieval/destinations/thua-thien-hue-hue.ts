@@ -16,6 +16,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 16.4698, lng: 107.5786 },
     },
     {
       id: "thien-mu-pagoda",
@@ -30,6 +31,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 16.4536, lng: 107.545 },
     },
     {
       id: "perfume-river-boat-tour",
@@ -44,6 +46,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 16.46, lng: 107.57 },
     },
     {
       id: "khai-dinh-tomb",
@@ -58,6 +61,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 16.396, lng: 107.6 },
     },
     {
       id: "tu-duc-tomb",
@@ -72,6 +76,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 16.427, lng: 107.553 },
     },
     {
       id: "dong-ba-market",
@@ -86,6 +91,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 16.47, lng: 107.59 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 16.468, lng: 107.587 },
     },
     {
       id: "banh-khoai-lac-thien",
@@ -114,6 +121,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 16.466, lng: 107.585 },
     },
     {
       id: "nha-hang-tinh-gia-vien",
@@ -127,6 +135,7 @@ export const thuaThienHueHueContext: DestinationContext = {
       rough_time_signal: { vi: "1.5-2 giờ", en: "1.5-2 hours" },
       rough_cost_signal: { vi: "trung bình đến cao", en: "medium to high" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 16.465, lng: 107.584 },
     },
   ],
   hotels: [
@@ -140,6 +149,7 @@ export const thuaThienHueHueContext: DestinationContext = {
         en: "5-star hotel in a 20th-century French mansion beside the Perfume River, the most romantic and beautiful in Hue",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 16.462, lng: 107.583 },
     },
     {
       id: "moonlight-hotel-hue",
@@ -151,6 +161,7 @@ export const thuaThienHueHueContext: DestinationContext = {
         en: "Modern style 4-star hotel in central Hue, rooftop pool and beautiful views",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 16.467, lng: 107.586 },
     },
     {
       id: "hue-backpackers",
@@ -162,6 +173,7 @@ export const thuaThienHueHueContext: DestinationContext = {
         en: "Central Hue hostel famous for royal tomb and Dong Ba market tours, ideal for young travelers and backpackers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 16.4665, lng: 107.5855 },
     },
   ],
   transport_routes: [

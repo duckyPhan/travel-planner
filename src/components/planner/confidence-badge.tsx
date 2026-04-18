@@ -1,31 +1,38 @@
 "use client";
 
-type ConfidenceVariant = "high" | "medium" | "low";
-
-const variantClasses: Record<ConfidenceVariant, string> = {
-  high: "bg-green-100 text-green-800 border border-green-200",
-  medium: "bg-amber-100 text-amber-800 border border-amber-200",
-  low: "bg-red-100 text-red-800 border border-red-200",
-};
-
-const labels: Record<ConfidenceVariant, { en: string; vi: string }> = {
-  high: { en: "Est. reliable", vi: "Ước tính tin cậy" },
-  medium: { en: "Est. approximate", vi: "Ước tính gần đúng" },
-  low: { en: "Est. uncertain", vi: "Ước tính chưa chắc" },
-};
+type ConfidenceLevel = "high" | "medium" | "low";
 
 interface ConfidenceBadgeProps {
-  variant: ConfidenceVariant;
+  level: ConfidenceLevel;
+  label?: string;
 }
 
-export function ConfidenceBadge({ variant }: ConfidenceBadgeProps) {
-  const isVietnamese =
-    typeof navigator !== "undefined" && navigator.language.startsWith("vi");
+const BADGE_STYLES: Record<
+  ConfidenceLevel,
+  { bg: string; text: string; border: string }
+> = {
+  high: { bg: "#e8f5e9", text: "#2e7d32", border: "#c8e6c9" },
+  medium: { bg: "#fff8e1", text: "#f57f17", border: "#ffecb3" },
+  low: { bg: "#fce4ec", text: "#c62828", border: "#f8bbd0" },
+};
+
+export function ConfidenceBadge({ level, label }: ConfidenceBadgeProps) {
+  const style = BADGE_STYLES[level];
+
   return (
     <span
-      className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-normal ${variantClasses[variant]}`}
+      className="inline-block px-2 py-0.5"
+      style={{
+        fontSize: 12,
+        fontWeight: 600,
+        lineHeight: "1.33",
+        backgroundColor: style.bg,
+        color: style.text,
+        border: `1px solid ${style.border}`,
+        borderRadius: 14,
+      }}
     >
-      {isVietnamese ? labels[variant].vi : labels[variant].en}
+      {label ?? level}
     </span>
   );
 }

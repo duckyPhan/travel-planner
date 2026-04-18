@@ -16,6 +16,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 13.79, lng: 109.3 },
     },
     {
       id: "thap-doi-cham-towers",
@@ -30,6 +31,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 13.757, lng: 109.218 },
     },
     {
       id: "quy-nhon-beach",
@@ -44,6 +46,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 13.767, lng: 109.24 },
     },
     {
       id: "banh-it-cham-tower",
@@ -58,6 +61,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 13.82, lng: 109.18 },
     },
     {
       id: "eo-gio-cape",
@@ -72,6 +76,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 13.785, lng: 109.305 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 13.77, lng: 109.22 },
     },
     {
       id: "hai-san-ky-co-quy-nhon",
@@ -100,6 +106,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 13.788, lng: 109.298 },
     },
     {
       id: "bun-sua-quy-nhon",
@@ -113,6 +120,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 13.765, lng: 109.225 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
         en: "Secluded cliff-top villa resort overlooking the blue sea, private pools and premium service, a hidden paradise",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 13.792, lng: 109.302 },
     },
     {
       id: "seagull-hotel-quy-nhon",
@@ -137,6 +146,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
         en: "4-star hotel on Quy Nhon beach with sea views, seafood restaurant and outdoor pool",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 13.768, lng: 109.235 },
     },
     {
       id: "hana-home-hostel-quy-nhon",
@@ -148,6 +158,7 @@ export const binhDinhQuyNhonContext: DestinationContext = {
         en: "Friendly central Quy Nhon hostel with daily Ky Co tours, ideal for backpackers and adventurous travellers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 13.766, lng: 109.223 },
     },
   ],
   transport_routes: [

@@ -16,6 +16,7 @@ export const anGiangChauDocContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 10.6889, lng: 105.1186 },
     },
     {
       id: "ba-chua-xu-temple",
@@ -30,6 +31,7 @@ export const anGiangChauDocContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.6875, lng: 105.1172 },
     },
     {
       id: "chau-giang-floating-village",
@@ -44,6 +46,7 @@ export const anGiangChauDocContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 10.72, lng: 105.1 },
     },
     {
       id: "chau-doc-market",
@@ -58,6 +61,7 @@ export const anGiangChauDocContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 10.7071, lng: 105.1244 },
     },
     {
       id: "cham-community-chau-giang",
@@ -72,6 +76,7 @@ export const anGiangChauDocContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.715, lng: 105.095 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const anGiangChauDocContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 10.7065, lng: 105.123 },
     },
     {
       id: "hai-san-tu-long-chau-doc",
@@ -100,6 +106,7 @@ export const anGiangChauDocContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 10.708, lng: 105.126 },
     },
     {
       id: "bun-ca-chau-doc",
@@ -113,6 +120,7 @@ export const anGiangChauDocContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 10.705, lng: 105.122 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const anGiangChauDocContext: DestinationContext = {
         en: "Chau Doc's finest riverside hotel, elegant Indochina architecture, pool and upscale restaurant",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 10.709, lng: 105.128 },
     },
     {
       id: "trung-nguyen-hotel-chau-doc",
@@ -137,6 +146,7 @@ export const anGiangChauDocContext: DestinationContext = {
         en: "3-star hotel in central Chau Doc near market and ferry pier, clean rooms and decent breakfast",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 10.706, lng: 105.124 },
     },
     {
       id: "murray-guesthouse-chau-doc",
@@ -148,6 +158,7 @@ export const anGiangChauDocContext: DestinationContext = {
         en: "Affordable guesthouse near the river and Chau Doc market, friendly hosts organise morning boat tours",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 10.7055, lng: 105.1235 },
     },
   ],
   transport_routes: [

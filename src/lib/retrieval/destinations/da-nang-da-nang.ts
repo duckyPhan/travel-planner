@@ -16,6 +16,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí đến thấp", en: "free to low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 16.0544, lng: 108.2472 },
     },
     {
       id: "marble-mountains",
@@ -30,6 +31,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 16.0042, lng: 108.2631 },
     },
     {
       id: "dragon-bridge",
@@ -44,6 +46,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["evening"],
       weather_sensitive: false,
+      coordinates: { lat: 16.0611, lng: 108.2275 },
     },
     {
       id: "son-tra-peninsula",
@@ -58,6 +61,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 16.12, lng: 108.28 },
     },
     {
       id: "da-nang-museum-cham-sculpture",
@@ -72,6 +76,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 16.061, lng: 108.224 },
     },
     {
       id: "han-river-night-market",
@@ -86,6 +91,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["evening"],
       weather_sensitive: false,
+      coordinates: { lat: 16.06, lng: 108.225 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 16.07, lng: 108.21 },
     },
     {
       id: "mi-quang-ba-mua",
@@ -114,6 +121,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 16.063, lng: 108.22 },
     },
     {
       id: "hai-san-1990",
@@ -127,6 +135,7 @@ export const daNangDaNangContext: DestinationContext = {
       rough_time_signal: { vi: "1.5-2 giờ", en: "1.5-2 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 16.08, lng: 108.24 },
     },
   ],
   hotels: [
@@ -140,6 +149,7 @@ export const daNangDaNangContext: DestinationContext = {
         en: "5-star beachfront resort with private pool for each villa and unlimited spa package, premium retreat experience",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 16.01, lng: 108.26 },
     },
     {
       id: "da-nang-backpackers-hostel",
@@ -151,6 +161,7 @@ export const daNangDaNangContext: DestinationContext = {
         en: "Famous hostel organizing daily tours and activities, ideal for young travelers wanting to connect and explore",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 16.062, lng: 108.223 },
     },
     {
       id: "brilliant-hotel-da-nang",
@@ -162,6 +173,7 @@ export const daNangDaNangContext: DestinationContext = {
         en: "4-star central hotel near Han River and beach, spacious rooms with city views",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 16.0625, lng: 108.2245 },
     },
   ],
   transport_routes: [

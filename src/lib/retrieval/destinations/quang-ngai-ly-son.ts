@@ -16,6 +16,7 @@ export const quangNgaiLySonContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 15.368, lng: 109.095 },
     },
     {
       id: "thoi-loi-volcano",
@@ -30,6 +31,7 @@ export const quangNgaiLySonContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 15.38, lng: 109.1 },
     },
     {
       id: "garlic-fields-ly-son",
@@ -44,6 +46,7 @@ export const quangNgaiLySonContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 15.375, lng: 109.105 },
     },
     {
       id: "hang-chu-cho-beach",
@@ -58,6 +61,7 @@ export const quangNgaiLySonContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 15.365, lng: 109.09 },
     },
     {
       id: "am-linh-tu-temple",
@@ -72,6 +76,7 @@ export const quangNgaiLySonContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 15.376, lng: 109.102 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const quangNgaiLySonContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình đến cao", en: "medium to high" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 15.377, lng: 109.101 },
     },
     {
       id: "bun-san-ho-ly-son",
@@ -100,6 +106,7 @@ export const quangNgaiLySonContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 15.3775, lng: 109.1015 },
     },
     {
       id: "quan-toi-ly-son",
@@ -113,6 +120,7 @@ export const quangNgaiLySonContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 15.3765, lng: 109.1005 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const quangNgaiLySonContext: DestinationContext = {
         en: "Best hotel on Ly Son island with sea views, spacious clean rooms, fresh seafood restaurant",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 15.378, lng: 109.1025 },
     },
     {
       id: "ly-son-homestay",
@@ -137,6 +146,7 @@ export const quangNgaiLySonContext: DestinationContext = {
         en: "Homestay with local fishing families, authentic island life experience, affordable with fresh breakfast",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 15.3755, lng: 109.103 },
     },
   ],
   transport_routes: [

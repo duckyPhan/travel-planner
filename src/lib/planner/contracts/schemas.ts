@@ -35,6 +35,13 @@ const itineraryItemSchema = z
     rough_time_signal: bilingualTextSchema,
     rough_cost_signal: bilingualTextSchema,
     cost_range: costRangeSchema.optional(),
+    coordinates: z
+      .object({
+        lat: z.number(),
+        lng: z.number(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 

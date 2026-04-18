@@ -78,7 +78,7 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: Implement map-linked itinerary context and location rendering
+- [x] 04-01: Implement map-linked itinerary context and location rendering
 - [ ] 04-02: Add shareable read-only itinerary view and UX refinements
 
 ## Progress

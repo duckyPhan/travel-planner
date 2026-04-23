@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Planner Foundation** - Build input flow and one-best itinerary generation contracts (completed 2026-04-01)
 - [x] **Phase 2: Feasibility and Grounding** - Add retrieval/tool grounding and feasibility validation for practical plans (completed 2026-04-10)
 - [x] **Phase 3: Cost and Transparency Layer** - Deliver directional cost estimation with explicit assumptions and confidence labels (completed 2026-04-16)
-- [ ] **Phase 4: Plan Consumption Experience** - Improve itinerary readability, map context, and plan sharing ergonomics
+- [x] **Phase 4: Plan Consumption Experience** - Improve itinerary readability, map context, and plan sharing ergonomics (completed 2026-04-23)
 
 ## Phase Details
 
@@ -79,7 +79,7 @@ Plans:
 
 Plans:
 - [x] 04-01: Implement map-linked itinerary context and location rendering
-- [ ] 04-02: Add shareable read-only itinerary view and UX refinements
+- [x] 04-02: Add shareable read-only itinerary view and UX refinements
 
 ## Progress
 
@@ -91,7 +91,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Planner Foundation | 3/3 | Complete   | 2026-04-01 |
 | 2. Feasibility and Grounding | 3/3 | Complete   | 2026-04-10 |
 | 3. Cost and Transparency Layer | 2/2 | Complete   | 2026-04-16 |
-| 4. Plan Consumption Experience | 0/2 | Not started | - |
+| 4. Plan Consumption Experience | 2/2 | Complete   | 2026-04-23 |
 
 ## Backlog
 
@@ -99,7 +99,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 **Goal:** Captured for future planning
 **Requirements:** TBD
-**Plans:** 3/3 plans complete
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] TBD (promote with -review-backlog when ready)

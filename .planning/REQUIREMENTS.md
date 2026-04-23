@@ -30,7 +30,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Delivery & Consumption
 
 - [x] **DELV-01**: User can view generated itinerary in a readable format with day-level sections
-- [ ] **DELV-02**: User can access map-linked context for itinerary places (destination awareness)
+- [x] **DELV-02**: User can access map-linked context for itinerary places (destination awareness)
 
 ## v2 Requirements
 
@@ -78,7 +78,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | COST-01 | Phase 3 | Complete |
 | COST-02 | Phase 3 | Complete |
 | DELV-01 | Phase 1 | Complete |
-| DELV-02 | Phase 4 | Pending |
+| DELV-02 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 13 total

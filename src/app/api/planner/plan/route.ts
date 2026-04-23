@@ -178,7 +178,14 @@ export async function POST(request: Request): Promise<Response> {
     });
   }
 
-  savePlan(responseParsed.data.plan);
+  // Persist plan to PostgreSQL and get shareable slug
+  let slug: string | undefined;
+  try {
+    slug = await savePlan(responseParsed.data.plan);
+  } catch {
+    // DB persistence failure must not block plan delivery
+    slug = undefined;
+  }
 
-  return jsonResponse(200, responseParsed.data);
+  return jsonResponse(200, { ...responseParsed.data, slug });
 }

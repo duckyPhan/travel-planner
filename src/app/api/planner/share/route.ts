@@ -62,7 +62,7 @@ export async function POST(request: NextRequest): Promise<Response> {
     data: {
       slug,
       destination_id: cachedPlan.destination_id,
-      plan_data: cachedPlan as unknown as Record<string, unknown>,
+      plan_data: JSON.parse(JSON.stringify(cachedPlan)),
     },
   });
 

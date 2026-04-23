@@ -17,7 +17,7 @@ export async function savePlan(
     data: {
       slug,
       destination_id: plan.destination_id,
-      plan_data: plan as unknown as Record<string, unknown>,
+      plan_data: JSON.parse(JSON.stringify(plan)),
     },
   });
   return slug;

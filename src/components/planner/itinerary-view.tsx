@@ -10,6 +10,7 @@ import { CostSummarySection } from "./cost-summary-section";
 import { ConfidenceBadge } from "./confidence-badge";
 import { DayCostRow } from "./day-cost-row";
 import { RegenerateControls } from "./regenerate-controls";
+import { ShareButton } from "./share-button";
 import { RegenerateMode } from "@/lib/planner/contracts/enums";
 
 const ItineraryMap = dynamic(() => import("./itinerary-map"), {
@@ -26,6 +27,7 @@ interface ItineraryViewProps {
   response: PlanResponse;
   onRegenerate: (mode: RegenerateMode) => Promise<void>;
   isRegenerating: boolean;
+  slug?: string;
 }
 
 const CARD_SHADOW =
@@ -35,6 +37,7 @@ export function ItineraryView({
   response,
   onRegenerate,
   isRegenerating,
+  slug,
 }: ItineraryViewProps) {
   const { plan } = response;
   const isVietnamese =
@@ -322,6 +325,11 @@ export function ItineraryView({
         >
           {plan.estimate_notice.v2_market_accuracy_note}
         </p>
+      </div>
+
+      {/* Share Button */}
+      <div className="flex justify-center" style={{ marginTop: 24 }}>
+        <ShareButton planId={plan.plan_id} existingSlug={slug} />
       </div>
 
       {/* Regenerate Controls */}

@@ -14,6 +14,7 @@ import {
 
 export default function PlannerPage() {
   const [response, setResponse] = useState<PlanResponse | null>(null);
+  const [slug, setSlug] = useState<string | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,6 +46,7 @@ export default function PlannerPage() {
 
       const responseData = data as PlanResponse;
       setResponse(responseData);
+      setSlug(data.slug);
       savePlanRequest(request);
       savePlanResponse(responseData);
     } catch {
@@ -81,6 +83,7 @@ export default function PlannerPage() {
 
         const responseData = data as PlanResponse;
         setResponse(responseData);
+        setSlug(data.slug);
         savePlanResponse(responseData);
       } catch {
         setError("Network error. Please try again.");
@@ -156,6 +159,7 @@ export default function PlannerPage() {
               response={response}
               onRegenerate={handleRegenerate}
               isRegenerating={isRegenerating}
+              slug={slug}
             />
           ) : (
             <div

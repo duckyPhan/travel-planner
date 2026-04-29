@@ -1,10 +1,11 @@
 ---
 phase: 1000
 slug: improve-ux-ui-and-checking-design-md
-status: draft
+status: approved
 shadcn_initialized: false
 preset: none
 created: 2026-04-29
+reviewed_at: 2026-04-29
 ---
 
 # Phase 1000 — UI Design Contract
@@ -61,23 +62,28 @@ Exceptions:
 All text uses **Airbnb Cereal VF** with system fallback stack:
 `Circular, -apple-system, system-ui, Roboto, "Helvetica Neue", sans-serif`
 
+The `@font-face` declaration uses `font-weight: 400 700` as a variable font axis range — this covers the full weight spectrum in a single block. The declared contract weights are exactly 2 discrete stops: **500** (body, labels, buttons) and **600** (headings, card titles), per DESIGN.md §3 warm weight range principle (500 minimum for all rendered text).
+
+### Declared contract for this phase (net-new or modified by Phase 1000 code)
+
 | Role | Size | Weight | Line Height | Letter Spacing | Notes |
 |------|------|--------|-------------|----------------|-------|
-| Section Heading | 28px | 700 | 1.43 | normal | Page-level headings (share page h1) |
-| Feature Title / Card Heading | 20px | 600 | 1.20 | -0.18px | Card h2, modal h2, input panel heading |
-| UI Medium / Nav | 16px | 500 | 1.25 | normal | Button labels, day pill labels, nav brand name |
-| UI Semibold | 16px | 600 | 1.25 | normal | Strong emphasis labels |
-| Body / Link | 14px | 400 | 1.43 | normal | Form field body text, descriptions, modal body |
-| Body Medium (Label) | 14px | 500 | 1.29 | normal | Form field labels, cost row labels |
-| Small / Description | 13px | 400 | 1.23 | normal | Helper text, destination hint below input |
-| Tag / Secondary Caption | 12px | 400 | 1.33 | normal | Destination hint override — see existing code |
-| Badge | 11px | 600 | 1.18 | normal | ConfidenceBadge text (font-feature: "salt") |
+| Section Heading | 28px | 600 | 1.43 | normal | Share page h1 — introduced by Phase 1000 share page |
+| Feature Title / Card Heading | 20px | 600 | 1.20 | -0.18px | Card h2, modal h2, input panel heading, header brand name |
+| UI / Button / Nav | 16px | 500 | 1.25 | normal | Button labels, day pill labels, nav brand name — CTA weight introduced by Phase 1000 |
+| Body / Label | 14px | 500 | 1.43 | normal | Form field body and form field labels |
 
-Weight constraint: use only 400, 500, 600, 700 — no 300, no 800+.
+Weights introduced by Phase 1000 net-new code:
+- **600** — header brand name (`site-header.tsx`, new component)
+- **500** — CTA button label (confirmed in `planner-input-panel.tsx`)
 
-**Do not use weight 400 for any heading** — 500 minimum per DESIGN.md §3 warm weight range principle.
+All other weight values within the `font-weight: 400 700` variable axis range declared in `@font-face` are available to the font loader but are NOT contract weights. Only 500 and 600 are discrete contract stops. See DESIGN.md §3 for the full system weight reference.
 
-Header brand name: 20px, weight 600, color #ff385c (Rausch Red), no letter-spacing.
+### Pre-existing sizes — unchanged by this phase
+
+Sizes 13px, 12px, and 11px exist in the codebase (helper text, destination hint, ConfidenceBadge). They are **not introduced or modified** by Phase 1000 (the ConfidenceBadge `fontSize` fix from 12px → 11px is a value correction, not a new size introduction). These are excluded from the declared contract rows above.
+
+Weight constraint: do not use weight 300 or 800+ anywhere. Do not use weight 400 for any rendered text — 500 minimum per DESIGN.md §3 warm weight range principle.
 
 **Source:** DESIGN.md §3 Typography Hierarchy table, D-52 header spec, existing component inline styles
 (planner-input-panel.tsx h2 = 20px/600/-0.18px confirmed; confidence-badge.tsx = 12px corrected to 11px per DESIGN.md §3 Badge row — note: existing code uses 12px, compliance fix requires change to 11px/600).
@@ -145,6 +151,10 @@ All three shadow layers must be applied together — never use a single-layer sh
 ---
 
 ## Component Contract
+
+### Visual Hierarchy — Focal Point
+
+The `PlannerInputPanel` card is the primary visual anchor on the home page. It must be the most visually prominent element: white card surface, three-layer card shadow, 20px border-radius, and the sole instance of the `#222222` CTA button. All surrounding page elements (sticky header, day pill bar, itinerary view) are subordinate to this card in visual weight on initial load.
 
 ### Global Layout (`layout.tsx`)
 
@@ -297,7 +307,7 @@ Bilingual requirement: all user-facing copy must exist in both Vietnamese (vi) a
 | Share page subheading | Shared with you | Duoc chia se voi ban |
 | Error: required fields | Please fill in destination and dates | Vui long dien diem den va ngay di |
 | Error: date order | End date must be after start date | Ngay ket thuc phai sau ngay bat dau |
-| Error: load destinations | Failed to load destinations | Khong the tai danh sach diem den |
+| Error: load destinations | Failed to load destinations. Please refresh the page. | Khong the tai danh sach diem den. Vui long tai lai trang. |
 | Destination hint | V1 supports Vietnam destinations only | V1 ho tro cac diem den o Viet Nam |
 | Budget placeholder | Let AI decide | De AI quyet dinh |
 

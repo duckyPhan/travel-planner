@@ -14,11 +14,11 @@ import {
 
 export default function PlannerPage() {
   const [response, setResponse] = useState<PlanResponse | null>(null);
+  const [slug, setSlug] = useState<string | undefined>(undefined);
   const [isLoading, setIsLoading] = useState(false);
   const [isRegenerating, setIsRegenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Hydrate from session storage on mount
   useEffect(() => {
     const storedResponse = loadPlanResponse();
     if (storedResponse) {
@@ -46,51 +46,57 @@ export default function PlannerPage() {
 
       const responseData = data as PlanResponse;
       setResponse(responseData);
+      setSlug(data.slug);
       savePlanRequest(request);
       savePlanResponse(responseData);
-    } catch (err) {
+    } catch {
       setError("Network error. Please try again.");
     } finally {
       setIsLoading(false);
     }
   }, []);
 
-  const handleRegenerate = useCallback(async (mode: RegenerateMode) => {
-    if (!response?.plan.plan_id) return;
+  const handleRegenerate = useCallback(
+    async (mode: RegenerateMode) => {
+      if (!response?.plan.plan_id) return;
 
-    setIsRegenerating(true);
-    setError(null);
+      setIsRegenerating(true);
+      setError(null);
 
-    try {
-      const res = await fetch("/api/planner/regenerate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          schema_version: "1.0.0",
-          plan_id: response.plan.plan_id,
-          mode,
-        }),
-      });
+      try {
+        const res = await fetch("/api/planner/regenerate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            schema_version: "1.0.0",
+            plan_id: response.plan.plan_id,
+            mode,
+          }),
+        });
 
-      const data = await res.json();
+        const data = await res.json();
 
-      if (!res.ok) {
-        setError(data.error?.message || "Failed to regenerate plan");
-        return;
+        if (!res.ok) {
+          setError(data.error?.message || "Failed to regenerate plan");
+          return;
+        }
+
+        const responseData = data as PlanResponse;
+        setResponse(responseData);
+        setSlug(data.slug);
+        savePlanResponse(responseData);
+      } catch {
+        setError("Network error. Please try again.");
+      } finally {
+        setIsRegenerating(false);
       }
+    },
+    [response]
+  );
 
-      const responseData = data as PlanResponse;
-      setResponse(responseData);
-      savePlanResponse(responseData);
-    } catch (err) {
-      setError("Network error. Please try again.");
-    } finally {
-      setIsRegenerating(false);
-    }
-  }, [response]);
-
-  // Get initial request for hydration
-  const [initialRequest, setInitialRequest] = useState<PlanRequest | null>(null);
+  const [initialRequest, setInitialRequest] = useState<PlanRequest | null>(
+    null
+  );
 
   useEffect(() => {
     const stored = loadPlanRequest();
@@ -101,25 +107,24 @@ export default function PlannerPage() {
 
   return (
     <div>
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">
-          Vietnam Travel Planner
-        </h1>
-        <p className="text-gray-600 mt-2">
-          Plan your perfect Vietnam trip with AI-powered recommendations
-        </p>
-      </header>
-
       {error && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-md">
+        <div
+          className="mb-6 p-4"
+          style={{
+            backgroundColor: "#fce4ec",
+            color: "#c62828",
+            borderRadius: 8,
+            fontSize: 14,
+          }}
+        >
           {error}
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3" style={{ gap: 32 }}>
         {/* Input Panel - Left Side */}
         <div className="lg:col-span-1">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky lg:top-[80px]">
             <PlannerInputPanel
               onSubmit={handleSubmit}
               isLoading={isLoading}
@@ -135,14 +140,22 @@ export default function PlannerPage() {
               response={response}
               onRegenerate={handleRegenerate}
               isRegenerating={isRegenerating}
+              slug={slug}
             />
           ) : (
-            <div className="bg-gray-100 rounded-lg p-8 text-center">
-              <div className="text-gray-400 text-lg mb-2">
-                No plan generated yet
+            <div
+              className="p-8 text-center"
+              style={{ backgroundColor: "#f2f2f2", borderRadius: 20 }}
+            >
+              <div
+                className="mb-2"
+                style={{ fontSize: 20, fontWeight: 600, color: "#222222" }}
+              >
+                No plan yet
               </div>
-              <p className="text-gray-500">
-                Fill in your trip details and click &quot;Generate Plan&quot; to get started.
+              <p style={{ fontSize: 14, fontWeight: 400, color: "#6a6a6a" }}>
+                Enter your destination and dates above to generate a travel
+                plan.
               </p>
             </div>
           )}

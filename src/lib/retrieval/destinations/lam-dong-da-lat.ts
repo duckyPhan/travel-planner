@@ -16,6 +16,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí đến thấp", en: "free to low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 11.9463, lng: 108.4419 },
     },
     {
       id: "dalat-night-market",
@@ -30,6 +31,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["evening"],
       weather_sensitive: false,
+      coordinates: { lat: 11.943, lng: 108.439 },
     },
     {
       id: "crazy-house",
@@ -44,6 +46,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 11.936, lng: 108.431 },
     },
     {
       id: "datanla-waterfall",
@@ -58,6 +61,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 11.92, lng: 108.45 },
     },
     {
       id: "langbiang-mountain",
@@ -72,6 +76,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 12.05, lng: 108.43 },
     },
     {
       id: "valley-of-love",
@@ -86,6 +91,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 11.964, lng: 108.438 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_time_signal: { vi: "20-30 phút", en: "20-30 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 11.945, lng: 108.441 },
     },
     {
       id: "lau-de-da-lat",
@@ -114,6 +121,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 11.955, lng: 108.435 },
     },
     {
       id: "banh-trang-nuong-da-lat",
@@ -127,6 +135,7 @@ export const lamDongDaLatContext: DestinationContext = {
       rough_time_signal: { vi: "20-30 phút", en: "20-30 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["evening"],
+      coordinates: { lat: 11.946, lng: 108.4415 },
     },
   ],
   hotels: [
@@ -140,6 +149,7 @@ export const lamDongDaLatContext: DestinationContext = {
         en: "Luxurious French colonial villa resort in central Da Lat, romantic and refined atmosphere",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 11.948, lng: 108.442 },
     },
     {
       id: "dreams-hotel-da-lat",
@@ -151,6 +161,7 @@ export const lamDongDaLatContext: DestinationContext = {
         en: "Popular 3-star hotel with Xuan Huong Lake views and good service quality, excellent value for money",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 11.9455, lng: 108.4405 },
     },
     {
       id: "da-lat-backpacker",
@@ -162,6 +173,7 @@ export const lamDongDaLatContext: DestinationContext = {
         en: "Budget hostel near the night market, organizing Da Lat waterfall and canyoning tours, ideal for young backpackers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 11.9435, lng: 108.4395 },
     },
   ],
   transport_routes: [
@@ -188,4 +200,26 @@ export const lamDongDaLatContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

@@ -16,6 +16,7 @@ export const laoCaiSaPaContext: DestinationContext = {
       rough_cost_signal: { vi: "trung bình đến cao", en: "medium to high" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 22.3033, lng: 103.775 },
     },
     {
       id: "muong-hoa-rice-terraces",
@@ -30,6 +31,7 @@ export const laoCaiSaPaContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 22.32, lng: 103.87 },
     },
     {
       id: "cat-cat-village",
@@ -44,6 +46,7 @@ export const laoCaiSaPaContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 22.32, lng: 103.837 },
     },
     {
       id: "sapa-market",
@@ -58,6 +61,7 @@ export const laoCaiSaPaContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 22.3365, lng: 103.844 },
     },
     {
       id: "stone-church-sapa",
@@ -72,6 +76,7 @@ export const laoCaiSaPaContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon", "evening"],
       weather_sensitive: false,
+      coordinates: { lat: 22.337, lng: 103.8435 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const laoCaiSaPaContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 22.3375, lng: 103.8445 },
     },
     {
       id: "barbecue-sapa-night-market",
@@ -100,6 +106,7 @@ export const laoCaiSaPaContext: DestinationContext = {
       rough_time_signal: { vi: "1-2 giờ", en: "1-2 hours" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["evening"],
+      coordinates: { lat: 22.336, lng: 103.843 },
     },
     {
       id: "the-hill-station-sapa",
@@ -113,6 +120,7 @@ export const laoCaiSaPaContext: DestinationContext = {
       rough_time_signal: { vi: "1.5-2 giờ", en: "1.5-2 hours" },
       rough_cost_signal: { vi: "trung bình đến cao", en: "medium to high" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 22.338, lng: 103.845 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const laoCaiSaPaContext: DestinationContext = {
         en: "5-star resort overlooking Muong Hoa valley and Fansipan range, warming spa and indoor pool for winter",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 22.33, lng: 103.85 },
     },
     {
       id: "sapa-elegance-hotel",
@@ -137,6 +146,7 @@ export const laoCaiSaPaContext: DestinationContext = {
         en: "3-star hotel with beautiful valley views, warm rooms and good breakfast, easy walk to Sa Pa centre",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 22.337, lng: 103.844 },
     },
     {
       id: "cat-cat-view-hotel",
@@ -148,6 +158,7 @@ export const laoCaiSaPaContext: DestinationContext = {
         en: "Small affordable hotel with Cat Cat valley view, close to centre and Sa Pa market, ideal for budget travellers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 22.3355, lng: 103.8425 },
     },
   ],
   transport_routes: [
@@ -174,4 +185,26 @@ export const laoCaiSaPaContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

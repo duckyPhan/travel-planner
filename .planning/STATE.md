@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Phase 03 context gathered
-last_updated: "2026-04-10T07:49:10.632Z"
-last_activity: 2026-04-10
+status: complete
+stopped_at: Phase 1000 all plans executed
+last_updated: "2026-05-08T00:00:00.000Z"
+last_activity: 2026-05-08
 progress:
-  total_phases: 5
-  completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
+  total_phases: 6
+  completed_phases: 4
+  total_plans: 10
+  completed_plans: 10
   percent: 33
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-27)
 
 **Core value:** Anyone can get a useful, complete Vietnam holiday plan quickly without needing prior planning experience.
-**Current focus:** Phase 02 — feasibility-and-grounding
+**Current focus:** Phase 04 — plan-consumption-experience
 
 ## Current Position
 
-Phase: 999.1
-Plan: Not started
+Phase: 04 (plan-consumption-experience) — EXECUTING
+Plan: 1 of 1
 Status: Phase complete — ready for verification
-Last activity: 2026-04-10
+Last activity: 2026-04-23
 
 Progress: [███░░░░░░░] 33%
 
@@ -61,6 +61,9 @@ Progress: [███░░░░░░░] 33%
 | Phase 02 P02 | 4 min | 2 tasks | 3 files |
 | Phase 02 P03 | 9 min | 3 tasks | 10 files |
 | Phase 02 P01 | 15 min | 3 tasks | 23 files |
+| Phase 03 P01 | 4 min | 3 tasks | 25 files |
+| Phase 03 P02 | 8h3min | 2 tasks | 5 files |
+| Phase 04 P02 | 13 min | 2 tasks | 18 files |
 
 ## Accumulated Context
 
@@ -84,6 +87,19 @@ Recent decisions affecting current work:
 - [Phase 02]: feasibility_warnings uses Zod .default([]) making schema extension backward-compatible for all existing callers
 - [Phase 02]: Lazy dynamic import per destination file for code-splitting; getDestinationContext returns null for unknown IDs
 - [Phase 02]: destinationContextSchema enforces min(5) POIs, min(3) restaurants, min(2) hotels at Zod level, confirmed by parameterized Vitest tests
+- [Phase 03]: Plan 03-01: Confidence tiers derived from max-normalized midpoint delta (<=20% high, <=50% medium, >50% low) with zero-midpoint safety
+- [Phase 03]: Plan 03-01: Uniform v1 cost benchmarks across all 20 destinations; per-destination calibration deferred to v2
+- [Phase 03]: Plan 03-01: Cost estimation runs as non-blocking Step 4; curated tables mirror themselves as AI input placeholder until OpenAI client is wired
+- [Phase 03]: Plan 03-01: Per-day total excludes accommodation (food+activities+transport only); accommodation is a single per-trip line added once to grand_total
+- [Phase 03]: Plan 03-02: Inline formatVnd helper duplicated in each cost component (no shared utility) per UI-SPEC; ConfidenceBadge composed across DayCostRow/InlineCostSignal/CostSummarySection as single source of confidence visuals
+- [Phase 03]: Plan 03-02: CostSummarySection gated strictly on plan.cost_breakdown truthiness; empty-state copy intentionally omitted in v1 since cost engine may legitimately return null
+- [Phase 03]: Plan 03-02: Two-weights (font-normal/font-bold) constraint applied only to NEW Phase 3 components; existing font-semibold in pre-Phase-3 headers left untouched to avoid snapshot churn
+- [Phase 04]: Used Prisma 6.x (not 7.x) for stable url-in-schema pattern per CLAUDE.md spec
+- [Phase 04]: savePlan made async returning slug; callers updated with try/catch for DB resilience
+
+### Roadmap Evolution
+
+- Phase 1000 added: Improve UX/UI and checking design.md
 
 ### Pending Todos
 
@@ -93,8 +109,14 @@ None yet.
 
 None yet.
 
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260417-hfd | Add DESIGN.md Airbnb design system as Active requirement in PROJECT.md | 2026-04-17 | 568326e | [260417-hfd-add-design-md-airbnb-design-system-as-ac](./quick/260417-hfd-add-design-md-airbnb-design-system-as-ac/) |
+
 ## Session Continuity
 
-Last session: 2026-04-10T07:49:10.629Z
-Stopped at: Phase 03 context gathered
-Resume file: .planning/phases/03-cost-and-transparency-layer/03-CONTEXT.md
+Last session: 2026-04-29T11:06:20.010Z
+Stopped at: Phase 1000 UI-SPEC approved
+Resume file: .planning/phases/1000-improve-ux-ui-and-checking-design-md/1000-UI-SPEC.md

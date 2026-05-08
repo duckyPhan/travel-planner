@@ -16,6 +16,7 @@ export const haGiangHaGiangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 23.2614, lng: 105.3731 },
     },
     {
       id: "dong-van-karst-plateau",
@@ -30,6 +31,7 @@ export const haGiangHaGiangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 23.2833, lng: 105.3667 },
     },
     {
       id: "dong-van-old-quarter",
@@ -44,6 +46,7 @@ export const haGiangHaGiangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 23.2778, lng: 105.3639 },
     },
     {
       id: "lung-cu-flag-tower",
@@ -58,6 +61,7 @@ export const haGiangHaGiangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 23.3647, lng: 105.3128 },
     },
     {
       id: "hoang-su-phi-rice-terraces",
@@ -72,6 +76,7 @@ export const haGiangHaGiangContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 22.74, lng: 104.69 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const haGiangHaGiangContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 23.277, lng: 105.364 },
     },
     {
       id: "men-men-ha-giang",
@@ -100,6 +106,7 @@ export const haGiangHaGiangContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 22.8233, lng: 104.9839 },
     },
     {
       id: "au-pho-ha-giang-city",
@@ -113,6 +120,7 @@ export const haGiangHaGiangContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 22.824, lng: 104.9845 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const haGiangHaGiangContext: DestinationContext = {
         en: "Ha Giang's most popular hostel with an active backpacker community, motorbike rentals and Ha Giang loop tours",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 22.8235, lng: 104.9842 },
     },
     {
       id: "ha-giang-lodge",
@@ -137,6 +146,7 @@ export const haGiangHaGiangContext: DestinationContext = {
         en: "Ha Giang city's most beautiful lodge with natural architecture and mountain views, spacious well-ventilated rooms",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 22.825, lng: 104.985 },
     },
     {
       id: "dong-van-homestay",
@@ -148,6 +158,7 @@ export const haGiangHaGiangContext: DestinationContext = {
         en: "H'Mong family homestay in Dong Van, sleeping in a traditional stone house, authentic indigenous cultural experience",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 23.2775, lng: 105.3635 },
     },
   ],
   transport_routes: [
@@ -174,4 +185,26 @@ export const haGiangHaGiangContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

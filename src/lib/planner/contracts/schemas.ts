@@ -6,6 +6,7 @@ import {
   isVietnamDestinationId,
 } from "./destinations";
 import { feasibilityWarningSchema } from "../../policy/types";
+import { costBreakdownSchema, costRangeSchema } from "../cost/types";
 
 export const PLANNER_SCHEMA_VERSION = "1.0.0";
 
@@ -33,6 +34,14 @@ const itineraryItemSchema = z
     fit_reason: bilingualTextSchema,
     rough_time_signal: bilingualTextSchema,
     rough_cost_signal: bilingualTextSchema,
+    cost_range: costRangeSchema.optional(),
+    coordinates: z
+      .object({
+        lat: z.number(),
+        lng: z.number(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
@@ -91,8 +100,10 @@ export const planResponseSchema = z
         feasibility_warnings: z
           .array(feasibilityWarningSchema)
           .default([]),
+        cost_breakdown: costBreakdownSchema.optional().nullable(),
       })
       .strict(),
+    slug: z.string().optional(),
   })
   .strict();
 
@@ -117,3 +128,4 @@ export type ItineraryItem = z.infer<typeof itineraryItemSchema>;
 export type DayBlock = z.infer<typeof dayBlockSchema>;
 export type PlanDay = z.infer<typeof planDaySchema>;
 export type EstimateNotice = z.infer<typeof estimateNoticeSchema>;
+export type { CostBreakdown, CostRange, ConfidenceLevel } from "../cost/types";

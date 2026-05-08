@@ -16,6 +16,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 20.71, lng: 106.79 },
     },
     {
       id: "hai-phong-opera-house",
@@ -30,6 +31,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí (bên ngoài)", en: "free (exterior)" },
       best_for: ["morning", "afternoon", "evening"],
       weather_sensitive: false,
+      coordinates: { lat: 20.8612, lng: 106.6835 },
     },
     {
       id: "du-hang-pagoda",
@@ -44,6 +46,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 20.849, lng: 106.675 },
     },
     {
       id: "hai-phong-museum",
@@ -58,6 +61,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 20.86, lng: 106.683 },
     },
     {
       id: "tam-bac-lake",
@@ -72,6 +76,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 20.858, lng: 106.682 },
     },
     {
       id: "cat-ba-island-access",
@@ -86,6 +91,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 20.865, lng: 106.686 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_time_signal: { vi: "15-20 phút", en: "15-20 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 20.857, lng: 106.689 },
     },
     {
       id: "bun-ca-hai-phong",
@@ -114,6 +121,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 20.85, lng: 106.676 },
     },
     {
       id: "hai-san-do-son",
@@ -127,6 +135,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 20.712, lng: 106.792 },
     },
   ],
   hotels: [
@@ -140,6 +149,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
         en: "Hai Phong's most modern 5-star hotel by the river port, beautiful views and central location",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 20.8615, lng: 106.684 },
     },
     {
       id: "mercure-hai-phong",
@@ -151,6 +161,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
         en: "International 4-star standard hotel in the center, suitable for both tourism and business",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 20.861, lng: 106.6838 },
     },
     {
       id: "guesthouse-ngo-quyen",
@@ -162,6 +173,7 @@ export const haiPhongHaiPhongContext: DestinationContext = {
         en: "Budget guesthouse near the train station and old quarter, suitable for low-budget overnight travelers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 20.8565, lng: 106.6885 },
     },
   ],
   transport_routes: [
@@ -188,4 +200,26 @@ export const haiPhongHaiPhongContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

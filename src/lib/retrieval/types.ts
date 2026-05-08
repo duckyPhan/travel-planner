@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { costEstimateTablesSchema } from "../planner/cost/types";
+
 export const bilingualLabelSchema = z
   .object({
     vi: z.string().min(1),
@@ -49,6 +51,13 @@ export const restaurantSchema = z
     rough_time_signal: bilingualLabelSchema,
     rough_cost_signal: bilingualLabelSchema,
     best_for: z.array(z.enum(["morning", "afternoon", "evening"])),
+    coordinates: z
+      .object({
+        lat: z.number(),
+        lng: z.number(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
@@ -60,6 +69,13 @@ export const hotelSchema = z
     budget_tier: z.enum(["economy", "standard", "comfort"]),
     fit_reason: bilingualLabelSchema,
     rough_cost_signal: bilingualLabelSchema,
+    coordinates: z
+      .object({
+        lat: z.number(),
+        lng: z.number(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 
@@ -81,6 +97,7 @@ export const destinationContextSchema = z
     restaurants: z.array(restaurantSchema).min(3),
     hotels: z.array(hotelSchema).min(2),
     transport_routes: z.array(transportRouteSchema),
+    cost_estimate_tables: costEstimateTablesSchema.optional(),
   })
   .strict();
 

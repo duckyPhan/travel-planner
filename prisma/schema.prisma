@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Plan {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  destination_id String
+  plan_data      Json
+  created_at     DateTime @default(now())
+
+  @@index([slug])
+  @@index([destination_id])
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SiteHeader } from "@/components/layout/site-header";
 
 export const metadata: Metadata = {
   title: "Vietnam Travel Planner",
@@ -13,8 +14,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-gray-50">
-        <main className="max-w-7xl mx-auto px-4 py-8">
+      <body className="min-h-screen bg-white">
+        <SiteHeader />
+        <main className="max-w-7xl mx-auto px-4 pb-8">
           {children}
         </main>
       </body>

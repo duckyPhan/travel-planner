@@ -29,6 +29,12 @@ const BUDGET_TIERS: { value: BudgetTier; label: string }[] = [
   { value: BudgetTier.Comfort, label: "Comfort" },
 ];
 
+const CARD_SHADOW =
+  "rgba(0,0,0,0.02) 0px 0px 0px 1px, rgba(0,0,0,0.04) 0px 2px 6px, rgba(0,0,0,0.1) 0px 4px 8px";
+
+const INPUT_CLASSES =
+  "w-full px-3 py-2 bg-white text-[#222222] border border-[rgba(0,0,0,0.12)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ff385c]/40 focus:border-[#ff385c] transition-colors";
+
 export function PlannerInputPanel({
   onSubmit,
   isLoading,
@@ -43,7 +49,6 @@ export function PlannerInputPanel({
   const [startCity, setStartCity] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch destinations on mount
   useEffect(() => {
     fetch("/api/planner/destinations")
       .then((res) => res.json())
@@ -57,7 +62,6 @@ export function PlannerInputPanel({
       });
   }, []);
 
-  // Hydrate from initial request if available
   useEffect(() => {
     if (initialRequest) {
       setDestinationId(initialRequest.destination_id || "");
@@ -78,7 +82,6 @@ export function PlannerInputPanel({
       return;
     }
 
-    // Validate date range
     if (new Date(startDate) >= new Date(endDate)) {
       setError("End date must be after start date");
       return;
@@ -97,29 +100,50 @@ export function PlannerInputPanel({
     await onSubmit(request);
   };
 
-  const isVietnamese = typeof navigator !== "undefined" && navigator.language.startsWith("vi");
+  const isVietnamese =
+    typeof navigator !== "undefined" && navigator.language.startsWith("vi");
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-xl font-semibold mb-4">Plan Your Trip</h2>
+    <div
+      className="bg-white p-6"
+      style={{ borderRadius: 20, boxShadow: CARD_SHADOW }}
+    >
+      <h2
+        style={{
+          fontSize: 20,
+          fontWeight: 600,
+          color: "#222222",
+          letterSpacing: "-0.18px",
+          lineHeight: "1.20",
+          marginBottom: 16,
+        }}
+      >
+        Plan Your Trip
+      </h2>
 
       {error && (
-        <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-md text-sm">
+        <div
+          className="mb-4 p-3 rounded-lg text-sm"
+          style={{ backgroundColor: "#fce4ec", color: "#c62828" }}
+        >
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Destination */}
         <div>
-          <label htmlFor="destination" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="destination"
+            className="block mb-1"
+            style={{ fontSize: 14, fontWeight: 500, color: "#222222" }}
+          >
             Destination *
           </label>
           <select
             id="destination"
             value={destinationId}
             onChange={(e) => setDestinationId(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={INPUT_CLASSES}
             required
           >
             <option value="">Select destination...</option>
@@ -129,15 +153,18 @@ export function PlannerInputPanel({
               </option>
             ))}
           </select>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1" style={{ fontSize: 12, color: "#6a6a6a" }}>
             V1 supports Vietnam destinations only
           </p>
         </div>
 
-        {/* Date Range */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="startDate" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="startDate"
+              className="block mb-1"
+              style={{ fontSize: 14, fontWeight: 500, color: "#222222" }}
+            >
               Start Date *
             </label>
             <input
@@ -145,12 +172,16 @@ export function PlannerInputPanel({
               id="startDate"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={INPUT_CLASSES}
               required
             />
           </div>
           <div>
-            <label htmlFor="endDate" className="block text-sm font-medium text-gray-700 mb-1">
+            <label
+              htmlFor="endDate"
+              className="block mb-1"
+              style={{ fontSize: 14, fontWeight: 500, color: "#222222" }}
+            >
               End Date *
             </label>
             <input
@@ -158,22 +189,25 @@ export function PlannerInputPanel({
               id="endDate"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={INPUT_CLASSES}
               required
             />
           </div>
         </div>
 
-        {/* Trip Style */}
         <div>
-          <label htmlFor="tripStyle" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="tripStyle"
+            className="block mb-1"
+            style={{ fontSize: 14, fontWeight: 500, color: "#222222" }}
+          >
             Trip Style *
           </label>
           <select
             id="tripStyle"
             value={tripStyle}
             onChange={(e) => setTripStyle(e.target.value as TripStyle)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={INPUT_CLASSES}
             required
           >
             {TRIP_STYLES.map((style) => (
@@ -184,16 +218,21 @@ export function PlannerInputPanel({
           </select>
         </div>
 
-        {/* Budget Tier (Optional) */}
         <div>
-          <label htmlFor="budgetTier" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="budgetTier"
+            className="block mb-1"
+            style={{ fontSize: 14, fontWeight: 500, color: "#222222" }}
+          >
             Budget (Optional)
           </label>
           <select
             id="budgetTier"
             value={budgetTier || ""}
-            onChange={(e) => setBudgetTier(e.target.value as BudgetTier || undefined)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            onChange={(e) =>
+              setBudgetTier((e.target.value as BudgetTier) || undefined)
+            }
+            className={INPUT_CLASSES}
           >
             <option value="">Let AI decide</option>
             {BUDGET_TIERS.map((tier) => (
@@ -204,9 +243,12 @@ export function PlannerInputPanel({
           </select>
         </div>
 
-        {/* Start City (Optional) */}
         <div>
-          <label htmlFor="startCity" className="block text-sm font-medium text-gray-700 mb-1">
+          <label
+            htmlFor="startCity"
+            className="block mb-1"
+            style={{ fontSize: 14, fontWeight: 500, color: "#222222" }}
+          >
             Start City (Optional)
           </label>
           <input
@@ -215,15 +257,21 @@ export function PlannerInputPanel({
             value={startCity}
             onChange={(e) => setStartCity(e.target.value)}
             placeholder="e.g., Hanoi, Ho Chi Minh City"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={INPUT_CLASSES}
           />
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3 px-4 bg-blue-600 text-white font-medium rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+          className="w-full py-3 px-4 font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          style={{
+            backgroundColor: "#222222",
+            color: "#ffffff",
+            borderRadius: 8,
+            fontSize: 16,
+            fontWeight: 500,
+          }}
         >
           {isLoading ? "Generating Plan..." : "Generate Plan"}
         </button>

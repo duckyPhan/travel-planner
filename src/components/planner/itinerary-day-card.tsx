@@ -1,9 +1,12 @@
 "use client";
 
-import type { PlanDay, ItineraryItem } from "@/lib/planner/contracts/schemas";
+import type { PlanDay, ItineraryItem, CostRange } from "@/lib/planner/contracts/schemas";
+import { DayCostRow } from "./day-cost-row";
+import { ConfidenceBadge } from "./confidence-badge";
 
 interface ItineraryDayCardProps {
   day: PlanDay;
+  dayCost?: CostRange;
 }
 
 function ItineraryItemComponent({ item }: { item: ItineraryItem }) {
@@ -21,15 +24,22 @@ function ItineraryItemComponent({ item }: { item: ItineraryItem }) {
         <span>
           {isVietnamese ? item.rough_time_signal.vi : item.rough_time_signal.en}
         </span>
-        <span>
+        <span className="flex items-center gap-1">
           {isVietnamese ? item.rough_cost_signal.vi : item.rough_cost_signal.en}
+          {item.cost_range && (
+            <>
+              {" · "}
+              {item.cost_range.min_vnd.toLocaleString()}–{item.cost_range.max_vnd.toLocaleString()} VND
+              <ConfidenceBadge level={item.cost_range.confidence} />
+            </>
+          )}
         </span>
       </div>
     </div>
   );
 }
 
-export function ItineraryDayCard({ day }: ItineraryDayCardProps) {
+export function ItineraryDayCard({ day, dayCost }: ItineraryDayCardProps) {
   const isVietnamese = typeof navigator !== "undefined" && navigator.language.startsWith("vi");
 
   return (
@@ -41,7 +51,6 @@ export function ItineraryDayCard({ day }: ItineraryDayCardProps) {
         <span className="text-sm text-gray-500">Day {day.day_number}</span>
       </div>
 
-      {/* Morning */}
       <div className="mb-4">
         <h4 className="text-sm font-medium text-gray-700 uppercase tracking-wide mb-2">
           Morning
@@ -56,7 +65,6 @@ export function ItineraryDayCard({ day }: ItineraryDayCardProps) {
         </div>
       </div>
 
-      {/* Afternoon */}
       <div className="mb-4">
         <h4 className="text-sm font-medium text-gray-700 uppercase tracking-wide mb-2">
           Afternoon
@@ -71,7 +79,6 @@ export function ItineraryDayCard({ day }: ItineraryDayCardProps) {
         </div>
       </div>
 
-      {/* Evening */}
       <div>
         <h4 className="text-sm font-medium text-gray-700 uppercase tracking-wide mb-2">
           Evening
@@ -85,6 +92,13 @@ export function ItineraryDayCard({ day }: ItineraryDayCardProps) {
           )}
         </div>
       </div>
+
+      {dayCost && (
+        <DayCostRow
+          label={isVietnamese ? "Tổng ngày" : "Day total"}
+          value={`${dayCost.min_vnd.toLocaleString()}–${dayCost.max_vnd.toLocaleString()} VND`}
+        />
+      )}
     </div>
   );
 }

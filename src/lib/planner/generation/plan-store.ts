@@ -1,15 +1,38 @@
 import type { PlanResponse } from "../contracts/schemas";
+import { prisma } from "@/lib/db/prisma";
+import { nanoid } from "nanoid";
 
-const planStore = new Map<string, PlanResponse["plan"]>();
+const planCache = new Map<string, PlanResponse["plan"]>();
 
-export function savePlan(plan: PlanResponse["plan"]): void {
-  planStore.set(plan.plan_id, plan);
+/**
+ * Save a plan to the in-memory cache and persist to PostgreSQL.
+ * Returns the shareable slug for the stored plan.
+ */
+export async function savePlan(
+  plan: PlanResponse["plan"]
+): Promise<string> {
+  planCache.set(plan.plan_id, plan);
+  const slug = nanoid(8);
+  await prisma.plan.create({
+    data: {
+      slug,
+      destination_id: plan.destination_id,
+      plan_data: JSON.parse(JSON.stringify(plan)),
+    },
+  });
+  return slug;
 }
 
-export function getPlanById(planId: string): PlanResponse["plan"] | undefined {
-  return planStore.get(planId);
+export function getPlanById(
+  planId: string
+): PlanResponse["plan"] | undefined {
+  return planCache.get(planId);
+}
+
+export async function getPlanBySlug(slug: string) {
+  return prisma.plan.findUnique({ where: { slug } });
 }
 
 export function clearPlanStore(): void {
-  planStore.clear();
+  planCache.clear();
 }

@@ -16,6 +16,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 10.0169, lng: 105.7373 },
     },
     {
       id: "ninh-kieu-wharf",
@@ -30,6 +31,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 10.0333, lng: 105.787 },
     },
     {
       id: "binh-thuy-ancient-house",
@@ -44,6 +46,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.068, lng: 105.753 },
     },
     {
       id: "can-tho-museum",
@@ -58,6 +61,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.031, lng: 105.786 },
     },
     {
       id: "phong-dien-floating-market",
@@ -72,6 +76,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 10.045, lng: 105.675 },
     },
     {
       id: "ong-pagoda",
@@ -86,6 +91,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 10.032, lng: 105.785 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 10.034, lng: 105.788 },
     },
     {
       id: "lau-mam-bay-bon",
@@ -114,6 +121,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 10.033, lng: 105.787 },
     },
     {
       id: "bun-rieu-bay-ghe",
@@ -127,6 +135,7 @@ export const canThoCanThoContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 10.065, lng: 105.752 },
     },
   ],
   hotels: [
@@ -140,6 +149,7 @@ export const canThoCanThoContext: DestinationContext = {
         en: "Can Tho's most modern 5-star hotel beside the Hau River, wide river views and international standard service",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 10.035, lng: 105.79 },
     },
     {
       id: "ninh-kieu-hotel",
@@ -151,6 +161,7 @@ export const canThoCanThoContext: DestinationContext = {
         en: "Traditional state-owned hotel right at Ninh Kieu Wharf, prime location and reasonable price",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 10.0325, lng: 105.7865 },
     },
     {
       id: "can-tho-hostels",
@@ -162,6 +173,7 @@ export const canThoCanThoContext: DestinationContext = {
         en: "Friendly hostel organizing early morning floating market tours and garden orchard bike tours, ideal for young travelers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 10.0335, lng: 105.7875 },
     },
   ],
   transport_routes: [
@@ -188,4 +200,26 @@ export const canThoCanThoContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

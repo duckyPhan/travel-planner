@@ -16,6 +16,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 10.7167, lng: 105.5333 },
     },
     {
       id: "sa-dec-flower-village",
@@ -30,6 +31,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 10.2919, lng: 105.7636 },
     },
     {
       id: "lotus-fields-dong-thap",
@@ -44,6 +46,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 10.6, lng: 105.65 },
     },
     {
       id: "huynh-thuy-le-old-house",
@@ -58,6 +61,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.293, lng: 105.765 },
     },
     {
       id: "cao-lanh-market",
@@ -72,6 +76,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 10.46, lng: 105.63 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
       rough_time_signal: { vi: "45-60 phút", en: "45-60 minutes" },
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 10.461, lng: 105.631 },
     },
     {
       id: "lau-mam-dong-thap",
@@ -100,6 +106,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
       rough_time_signal: { vi: "1.5-2 giờ", en: "1.5-2 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 10.462, lng: 105.632 },
     },
     {
       id: "hu-tieu-sa-dec",
@@ -113,6 +120,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 10.2925, lng: 105.764 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
         en: "Eco guesthouse beside the Tien River with beautiful scenery, comfortable rooms and early morning lotus field tours",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 10.459, lng: 105.628 },
     },
     {
       id: "hoa-sen-hotel-cao-lanh",
@@ -137,6 +146,7 @@ export const dongThapCaoLanhContext: DestinationContext = {
         en: "Affordable mini hotel in central Cao Lanh, clean and comfortable, easy to book lotus field and Tram Chim tours",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 10.4605, lng: 105.6305 },
     },
   ],
   transport_routes: [
@@ -163,4 +173,26 @@ export const dongThapCaoLanhContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

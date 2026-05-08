@@ -16,6 +16,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 10.346, lng: 107.085 },
     },
     {
       id: "christ-statue-vung-tau",
@@ -30,6 +31,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 10.3275, lng: 107.0903 },
     },
     {
       id: "front-beach-vung-tau",
@@ -44,6 +46,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon", "evening"],
       weather_sensitive: true,
+      coordinates: { lat: 10.343, lng: 107.072 },
     },
     {
       id: "bach-dinh-villa",
@@ -58,6 +61,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 10.338, lng: 107.074 },
     },
     {
       id: "vung-tau-lighthouse",
@@ -72,6 +76,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 10.354, lng: 107.077 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 10.35, lng: 107.08 },
     },
     {
       id: "hai-san-bien-thuy-vung-tau",
@@ -100,6 +106,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 10.345, lng: 107.086 },
     },
     {
       id: "hu-tieu-chay-vung-tau",
@@ -113,6 +120,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 10.349, lng: 107.079 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
         en: "Vung Tau's tallest 5-star hotel with 360-degree sea views, exceptional infinity pool on the 28th floor",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 10.352, lng: 107.083 },
     },
     {
       id: "imperial-hotel-vung-tau",
@@ -137,6 +146,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
         en: "4-star Front Beach hotel with sea views, pool and high-floor restaurant, centrally convenient location",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 10.342, lng: 107.073 },
     },
     {
       id: "hung-thien-guesthouse-vung-tau",
@@ -148,6 +158,7 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
         en: "Affordable guesthouse near the beach, suitable for families and friend groups on weekend trips, well-ventilated clean rooms",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 10.348, lng: 107.081 },
     },
   ],
   transport_routes: [
@@ -174,4 +185,26 @@ export const baRiaVungTauVungTauContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

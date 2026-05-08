@@ -16,6 +16,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_cost_signal: { vi: "trung bình đến cao", en: "medium to high" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 20.9101, lng: 107.1839 },
     },
     {
       id: "thien-cung-cave",
@@ -30,6 +31,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp (phí tham quan)", en: "low (entrance fee)" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 20.93, lng: 107.07 },
     },
     {
       id: "titop-island",
@@ -44,6 +46,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 20.905, lng: 107.11 },
     },
     {
       id: "ha-long-night-market",
@@ -58,6 +61,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["evening"],
       weather_sensitive: false,
+      coordinates: { lat: 20.955, lng: 107.08 },
     },
     {
       id: "sung-sot-cave",
@@ -72,6 +76,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 20.89, lng: 107.12 },
     },
     {
       id: "bai-tu-long-bay",
@@ -86,6 +91,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 21, lng: 107.3 },
     },
   ],
   restaurants: [
@@ -101,6 +107,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_time_signal: { vi: "1.5-2 giờ", en: "1.5-2 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 20.954, lng: 107.079 },
     },
     {
       id: "bun-sau-rieng-ha-long",
@@ -114,6 +121,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning", "afternoon"],
+      coordinates: { lat: 20.956, lng: 107.081 },
     },
     {
       id: "chao-sau-nha-hang-ha-long",
@@ -127,6 +135,7 @@ export const quangNinhHaLongContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["evening"],
+      coordinates: { lat: 20.9545, lng: 107.0795 },
     },
   ],
   hotels: [
@@ -140,6 +149,7 @@ export const quangNinhHaLongContext: DestinationContext = {
         en: "5-star resort on hilltop with full Ha Long Bay panoramic views, infinity pool and luxury amenities",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 20.96, lng: 107.075 },
     },
     {
       id: "ha-long-plaza-hotel",
@@ -151,6 +161,7 @@ export const quangNinhHaLongContext: DestinationContext = {
         en: "4-star bayside hotel near the port, convenient for boat tours without long travel time to the harbor",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 20.9555, lng: 107.0805 },
     },
     {
       id: "ha-long-budget-hostel",
@@ -162,6 +173,7 @@ export const quangNinhHaLongContext: DestinationContext = {
         en: "Budget hostel with one-day and overnight cruise booking services, suitable for budget travelers",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 20.955, lng: 107.08 },
     },
   ],
   transport_routes: [
@@ -188,4 +200,26 @@ export const quangNinhHaLongContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

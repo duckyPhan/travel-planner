@@ -258,7 +258,7 @@ describe("planner schemas", () => {
       "mode",
     ]);
 
-    expect(Object.keys(planResponseSchema.shape)).toEqual(["schema_version", "plan"]);
+    expect(Object.keys(planResponseSchema.shape)).toEqual(["schema_version", "plan", "slug"]);
   });
 
   it("keeps enum schemas aligned with locked enum values", () => {

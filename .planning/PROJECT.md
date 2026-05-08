@@ -12,13 +12,13 @@ Anyone can get a useful, complete Vietnam holiday plan quickly without needing p
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] User can input destination, date window, optional budget, and optional start city (Validated in Phase 1: Planner Foundation)
+- [x] User receives one best travel plan suggestion (not multiple option tiers) (Validated in Phase 1: Planner Foundation)
+- [x] Plan includes day-by-day itinerary, stay, transport, food/activities, and estimated total cost (Validated in Phase 3: Cost and Transparency Layer)
 
 ### Active
 
-- [ ] User can input destination, date window, optional budget, and optional start city
-- [ ] User receives one best travel plan suggestion (not multiple option tiers)
-- [ ] Plan includes day-by-day itinerary, stay, transport, food/activities, and estimated total cost
+- [ ] All UI components must follow the design system defined in DESIGN.md (Airbnb-inspired: warm near-black text #222222, Rausch Red #ff385c accent, three-layer card shadows, generous border-radius 8px-32px, Cereal VF typography at weight 500-700). This requirement shapes Phase 4 and all future UI work.
 
 ### Out of Scope
 
@@ -66,4 +66,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-27 after initialization*
+*Last updated: 2026-04-17 — added DESIGN.md design system as Active requirement for Phase 4+.*

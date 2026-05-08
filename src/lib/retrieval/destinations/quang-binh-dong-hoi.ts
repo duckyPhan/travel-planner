@@ -16,6 +16,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["morning"],
       weather_sensitive: false,
+      coordinates: { lat: 17.592, lng: 106.283 },
     },
     {
       id: "son-doong-cave",
@@ -30,6 +31,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
       rough_cost_signal: { vi: "cao", en: "high" },
       best_for: ["morning"],
       weather_sensitive: true,
+      coordinates: { lat: 17.545, lng: 106.15 },
     },
     {
       id: "paradise-cave",
@@ -44,6 +46,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
       rough_cost_signal: { vi: "thấp đến trung bình", en: "low to medium" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 17.57, lng: 106.22 },
     },
     {
       id: "nhat-le-beach",
@@ -58,6 +61,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: true,
+      coordinates: { lat: 17.476, lng: 106.625 },
     },
     {
       id: "quang-binh-citadel",
@@ -72,6 +76,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
       rough_cost_signal: { vi: "miễn phí", en: "free" },
       best_for: ["morning", "afternoon"],
       weather_sensitive: false,
+      coordinates: { lat: 17.47, lng: 106.6 },
     },
   ],
   restaurants: [
@@ -87,6 +92,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
       rough_time_signal: { vi: "30-45 phút", en: "30-45 minutes" },
       rough_cost_signal: { vi: "thấp", en: "low" },
       best_for: ["morning"],
+      coordinates: { lat: 17.471, lng: 106.601 },
     },
     {
       id: "hai-san-dong-hoi",
@@ -100,6 +106,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["afternoon", "evening"],
+      coordinates: { lat: 17.475, lng: 106.624 },
     },
     {
       id: "phong-nha-farmstay-restaurant",
@@ -113,6 +120,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
       rough_time_signal: { vi: "1-1.5 giờ", en: "1-1.5 hours" },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
       best_for: ["morning", "afternoon", "evening"],
+      coordinates: { lat: 17.585, lng: 106.278 },
     },
   ],
   hotels: [
@@ -126,6 +134,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
         en: "5-star resort on Nhat Le beach with pools and premium spa, combining beach relaxation and cave exploration",
       },
       rough_cost_signal: { vi: "cao", en: "high" },
+      coordinates: { lat: 17.477, lng: 106.626 },
     },
     {
       id: "phong-nha-farmstay",
@@ -137,6 +146,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
         en: "Famous farmstay in the national park, infinity pool overlooking rice fields, central location for cave exploration",
       },
       rough_cost_signal: { vi: "trung bình", en: "medium" },
+      coordinates: { lat: 17.585, lng: 106.278 },
     },
     {
       id: "easy-tiger-hostel-phong-nha",
@@ -148,6 +158,7 @@ export const quangBinhDongHoiContext: DestinationContext = {
         en: "Most popular hostel in the Phong Nha cave area, lawn and pool, organises affordable cave tours",
       },
       rough_cost_signal: { vi: "thấp", en: "low" },
+      coordinates: { lat: 17.59, lng: 106.281 },
     },
   ],
   transport_routes: [
@@ -174,4 +185,26 @@ export const quangBinhDongHoiContext: DestinationContext = {
       },
     },
   ],
+  cost_estimate_tables: {
+    accommodation: {
+      economy: { min_vnd: 150_000, max_vnd: 400_000 },
+      standard: { min_vnd: 400_000, max_vnd: 900_000 },
+      comfort: { min_vnd: 900_000, max_vnd: 2_500_000 },
+    },
+    food_per_day: {
+      economy: { min_vnd: 100_000, max_vnd: 200_000 },
+      standard: { min_vnd: 200_000, max_vnd: 400_000 },
+      comfort: { min_vnd: 400_000, max_vnd: 800_000 },
+    },
+    activities_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 600_000 },
+    },
+    local_transport_per_day: {
+      economy: { min_vnd: 50_000, max_vnd: 150_000 },
+      standard: { min_vnd: 100_000, max_vnd: 300_000 },
+      comfort: { min_vnd: 200_000, max_vnd: 500_000 },
+    },
+  },
 };

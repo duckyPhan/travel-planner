@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db/prisma";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ReadOnlyItinerary } from "./read-only-itinerary";
+import { SharePageSubtitle } from "./share-page-subtitle";
 
 export function generateMetadata(): Metadata {
   return {
@@ -30,7 +31,7 @@ export default async function SharedPlanPage({
   const planData = plan.plan_data as Record<string, unknown>;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className="max-w-6xl mx-auto px-4 pt-4 pb-8">
       <header className="mb-8">
         <h1
           style={{
@@ -42,12 +43,7 @@ export default async function SharedPlanPage({
         >
           Shared Travel Plan
         </h1>
-        <p
-          className="mt-2"
-          style={{ fontSize: 14, fontWeight: 400, color: "#6a6a6a" }}
-        >
-          Ke hoach du lich duoc chia se
-        </p>
+        <SharePageSubtitle />
       </header>
 
       <ReadOnlyItinerary planData={planData} />

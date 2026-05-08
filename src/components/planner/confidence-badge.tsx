@@ -23,7 +23,7 @@ export function ConfidenceBadge({ level, label }: ConfidenceBadgeProps) {
     <span
       className="inline-block px-2 py-0.5"
       style={{
-        fontSize: 12,
+        fontSize: 11,
         fontWeight: 600,
         lineHeight: "1.33",
         backgroundColor: style.bg,

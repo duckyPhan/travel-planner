@@ -107,25 +107,6 @@ export default function PlannerPage() {
 
   return (
     <div>
-      <header className="mb-8">
-        <h1
-          style={{
-            fontSize: 28,
-            fontWeight: 700,
-            color: "#222222",
-            lineHeight: "1.43",
-          }}
-        >
-          Vietnam Travel Planner
-        </h1>
-        <p
-          className="mt-2"
-          style={{ fontSize: 14, fontWeight: 400, color: "#6a6a6a" }}
-        >
-          Plan your perfect Vietnam trip with AI-powered recommendations
-        </p>
-      </header>
-
       {error && (
         <div
           className="mb-6 p-4"
@@ -143,7 +124,7 @@ export default function PlannerPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3" style={{ gap: 32 }}>
         {/* Input Panel - Left Side */}
         <div className="lg:col-span-1">
-          <div className="lg:sticky lg:top-8">
+          <div className="lg:sticky lg:top-[80px]">
             <PlannerInputPanel
               onSubmit={handleSubmit}
               isLoading={isLoading}

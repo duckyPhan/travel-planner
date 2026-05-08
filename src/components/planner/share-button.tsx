@@ -63,7 +63,7 @@ export function ShareButton({ planId, existingSlug }: ShareButtonProps) {
         onClick={handleClick}
         disabled={isLoading}
         style={{
-          backgroundColor: "#ff385c",
+          backgroundColor: "#222222",
           color: "#ffffff",
           borderRadius: 8,
           fontSize: 16,

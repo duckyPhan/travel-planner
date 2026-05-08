@@ -12,7 +12,7 @@ export function DayPillBar({ totalDays, activeDay, onDayClick }: DayPillBarProps
 
   return (
     <div
-      className="sticky top-0 z-40 flex items-center gap-2 overflow-x-auto px-2"
+      className="sticky top-[64px] z-40 flex items-center gap-2 overflow-x-auto px-2"
       style={{
         backgroundColor: "#f2f2f2",
         height: 48,

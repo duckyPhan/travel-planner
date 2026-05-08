@@ -62,7 +62,7 @@ export function ReadOnlyItinerary({ planData }: ReadOnlyItineraryProps) {
             }
           });
         },
-        { rootMargin: "-48px 0px -60% 0px", threshold: 0 }
+        { rootMargin: "-112px 0px -60% 0px", threshold: 0 }
       );
       observer.observe(el);
       observers.push(observer);
@@ -276,7 +276,7 @@ export function ReadOnlyItinerary({ planData }: ReadOnlyItineraryProps) {
         {/* Desktop sticky map */}
         <div
           className="hidden min-[950px]:block sticky"
-          style={{ top: 48, height: "calc(100vh - 48px)" }}
+          style={{ top: 112, height: "calc(100vh - 112px)" }}
         >
           <ItineraryMap
             items={mapItems}

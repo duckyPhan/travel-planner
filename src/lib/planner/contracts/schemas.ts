@@ -103,6 +103,7 @@ export const planResponseSchema = z
         cost_breakdown: costBreakdownSchema.optional().nullable(),
       })
       .strict(),
+    slug: z.string().optional(),
   })
   .strict();
 
